@@ -39,3 +39,7 @@ O README identifica os switches SCART de seis e dez entradas da Otaku Games e ex
 ## 2026-12-08 — apresentação do projeto
 
 A abertura do README explica a detecção em switches SCART e de vídeo componente, a associação de portas e presets pela interface web e o uso de leitores ESP32 remotos.
+
+## 2026-12-08 — convite à personalização
+
+O README convida a comunidade a adaptar o código e os guias, publicar novos tutoriais e usar o repositório como referência em uma conversa com IA sobre a própria montagem.

@@ -26,6 +26,23 @@ Foi assim que comecei a trabalhar com **Vibe Code**: descrevi o que queria, trou
 
 — Thales Câmara
 
+## Adapte o projeto ao seu setup
+
+Publiquei esta automação para que qualquer pessoa possa usar o que fiz como ponto de partida. Você pode copiar e editar o código e os guias, criar sua própria versão da firmware e publicar novos tutoriais, inclusive em vídeo. Se você adaptar a leitura para um switch diferente, por exemplo, um tutorial com o modelo da placa, os sinais que mediu e como testou a montagem pode ajudar a próxima pessoa que tiver o mesmo equipamento.
+
+Minha recomendação é colar o link deste repositório na ferramenta de inteligência artificial de sua preferência e contar como é o seu setup. Diga quais switches e consoles você tem e o que gostaria que acontecesse ao ligar cada um. Você pode copiar o pedido abaixo e preencher os campos entre colchetes.
+
+```text
+Leia o projeto https://github.com/Thalescflima/automacao-setup-retrogamer
+Meu switch é [marca, modelo e número de entradas]. Uso [consoles e equipamentos].
+Quando eu ligar [console], quero que [resultado desejado].
+Mostre o que já posso configurar pela interface web. Se for preciso adaptar a firmware ou a ligação, explique a mudança e como posso testá-la no meu setup.
+```
+
+Se a IA que você usa não abrir o link, envie o README e o guia do seu tipo de switch junto com o pedido.
+
+Ao distribuir cópias ou partes substanciais do código ou da documentação original, mantenha o aviso de direitos autorais e o texto da licença MIT. Os materiais de terceiros seguem suas próprias licenças. [Licença do projeto](LICENSE) · [Materiais de terceiros](THIRD_PARTY.md)
+
 ## Monte a sua automação
 
 1. Baixe o [pacote de firmwares da alfa 3](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.3/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.3.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.3).
