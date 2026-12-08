@@ -1,0 +1,9 @@
+PASS matriz GPIO, sinais ambiguos, codigos ADC, perfis SVS, VGA e pacote repetido offline
+PASS leitor inicia sem identidade inventada nem switch ativo
+PASS SCART6/8/10 e HDMI5 usam ordem padrao e rejeitam ambiguidade
+PASS polaridade configuravel sem ativar pull-ups internos
+PASS descoberta, identidade, modelo e limiar definidos pela central vinculada
+PASS GComp: oito codigos e ausencia codificada em tres janelas
+PASS troca GComp para SCART10 sem regravar a firmware
+PASS estados e ACK conservam sessao e vinculo
+PASS reconfiguracao solicitada apenas pela central vinculada sem aguardar heartbeat longo

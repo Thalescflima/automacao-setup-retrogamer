@@ -1,0 +1,2 @@
+#pragma once
+const char DEFAULT_CONFIG[] PROGMEM=R"SETUP({"version":2,"automationName":"Thales Câmara","vgaEnabled":false,"mode":1,"modeNames":["Pixel Perfeito","CRT"],"paused":false,"oled":true,"brightness":180,"sleep":0,"wake":true,"button":false,"startup":1500,"ssid":"","modules":[{"id":1,"name":"Central","model":"NONE","activeHigh":true,"thresholdMv":1650,"paused":false,"ports":[]}]})SETUP";

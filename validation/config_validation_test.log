@@ -1,0 +1,4 @@
+PASS validador real aceita padrao sem switch e nome do autor
+PASS validador real aceita todos os modelos centrais e VGA opcional
+PASS nome editavel com rejeicao de vazio ou tipo invalido
+PASS backup pessoal, SVS fora da faixa e limiar invalido recusados

@@ -1,0 +1,14 @@
+PASS formato ESP-NOW e integridade de pacote
+PASS rodape identifica destino mesmo fragmentado byte a byte
+PASS retransmissao idempotente nao duplica gravacao
+PASS sequencia e sessao impedem mistura de transferencias
+PASS conclusao confirmada, ACK final repetivel e reinicio adiado
+PASS interrupcao por timeout nao ativa imagem parcial
+PASS binario de outro tipo de leitor recusado antes de ativar
+PASS imagem para chip diferente recusada
+PASS limites de particao e papel do destinatario
+PASS digest final precisa ter formato valido
+PASS falha de Flash cancela sem ativacao
+PASS falha da verificacao interna nao reinicia no novo firmware
+PASS transferencias simultaneas e cancelamento explicito
+13 testes de atualizacao remota aprovados

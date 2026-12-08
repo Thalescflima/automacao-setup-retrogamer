@@ -1,0 +1,25 @@
+# Alterações — edição genérica
+
+## 2026-12-07 — base alfa
+
+Criadas central/leitor configuráveis, nome editável, isolamento da edição, fontes para GitHub e imagens compiladas. Testes iniciais: 33 C++ e 11 JavaScript. Validação física pendente.
+
+## 2026-12-07 — continuidade e testes executáveis
+
+Separados os contextos pessoal e genérico. Adicionada rotina de testes com relatórios por execução, conferência da interface embarcada e verificação das imagens opcionais. CI executa testes a cada push/pull request; ainda não executado no GitHub. Nenhuma alteração funcional nas firmwares compiladas nesta etapa.
+
+Verificação executada nesta etapa: 11 testes Web, 6 recursos embarcados e integridade das 3 imagens passaram; uma imagem corrompida em cópia temporária foi recusada. A rotina foi executada também a partir da pasta limpa. Os 33 testes C++ permanecem os aprovados na compilação anterior, sem mudanças nas fontes de firmware. Relatórios locais em test-results/.
+
+## 2026-12-07 — alfa 2: somente ESP32
+
+Decisão do usuário: exatamente duas firmwares, central e adjacente, ambas ESP32-WROOM-32. Somente a central suporta tela OLED opcional. Removidos descoberta e alvo de atualização ESP8266 da edição atual. Fontes/entregas anteriores guardadas apenas no arquivo local de desenvolvimento, fora do pacote GitHub. HDMI5 permanece opção de switch no leitor ESP32. Pinagem e guia de OLED atualizados.
+
+Validação final alfa 2: central e adjacente ESP32 recompiladas, 28 verificações C++ e 11 JavaScript aprovadas, arquitetura sem OLED no leitor e integridade de duas imagens USB/OTA conferidas. Fontes pessoais inalteradas; sem gravação física.
+
+## Alfa 3 — revisão dos sinais
+
+A suíte exercita os GPIOs simulados de SCART6, SCART8, SCART10 e HDMI5 em nível ativo alto e baixo. São 2.752 combinações digitais, incluindo repouso, entradas individuais e ativações simultâneas. Para GComp e GSCART, percorre os oito códigos de cada modelo. Para cada máscara, confere a seleção e o número SVS dos dois perfis na central e em dois endereços de leitor. Verifica também a retenção e a expiração de pulsos VGA.
+
+O projeto lê indicadores de seleção dos switches. AV, S-Video, YPbPr e RGBs são descrições de entrada. O simulador injeta níveis lógicos e amostras de tensão no código leitor. O rádio físico, os níveis reais nos conectores e o carregamento do preset pelo RetroTINK permanecem sem validação de bancada nesta edição.
+
+A central descarta mensagens repetidas antes de atualizar o estado online e confere o perfil atual antes de transmitir um comando SVS enfileirado.

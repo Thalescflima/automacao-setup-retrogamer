@@ -1,0 +1,15 @@
+.build*/
+.development/
+dist/
+__pycache__/
+*.pyc
+*.qcow2
+*.iso
+*.bin
+*.elf
+*.map
+*backup*.json
+*backup*.bin
+personal-baseline.json
+
+test-results/

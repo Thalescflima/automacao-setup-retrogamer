@@ -1,0 +1,22 @@
+name: Software checks
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: ArduinoJson headers
+        run: |
+          curl --fail --location https://github.com/bblanchon/ArduinoJson/archive/refs/tags/v7.4.2.tar.gz -o "$RUNNER_TEMP/arduinojson.tar.gz"
+          tar -xzf "$RUNNER_TEMP/arduinojson.tar.gz" -C "$RUNNER_TEMP"
+      - name: Native and Web tests
+        run: ARDUINOJSON_INCLUDE="$RUNNER_TEMP/ArduinoJson-7.4.2/src" python3 tools/test.py --suite all
+      - name: Guardar relatórios de teste
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: software-test-results
+          path: test-results/

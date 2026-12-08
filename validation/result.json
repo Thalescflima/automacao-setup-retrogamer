@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0-alpha.3",
+  "native_tests": 29,
+  "web_tests": 11,
+  "builds": {
+    "Central_Generica": true,
+    "Leitor_Generico": true
+  },
+  "physical_test_completed": false,
+  "personal_sources_unchanged": true,
+  "browser_preview_checks": [
+    "rename via button",
+    "persistence after reload",
+    "SCART10 + separate VGA",
+    "name in OLED preview",
+    "default name restored"
+  ],
+  "github_ci_executed": false
+}
