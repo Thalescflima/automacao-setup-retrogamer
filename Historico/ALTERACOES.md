@@ -31,3 +31,7 @@ Thales Câmara publicou a edição genérica com as duas firmwares ESP32, os tr�
 ## 2026-12-08 — referências de origem e distribuição
 
 O README e os créditos identificam o projeto de svirant, o suporte a perfis do RetroTINK 4K e a inspiração de Ludufri. O link de instalação no README aponta para o pacote das duas firmwares em Releases.
+
+## 2026-12-08 — equipamentos de referência e guia da primeira release
+
+O README identifica os switches SCART de seis e dez entradas da Otaku Games e explica como avaliar os sinais de seleção de outros equipamentos. As notas da alfa 3 descrevem as placas compatíveis, os arquivos USB e de atualização e o percurso da primeira instalação.

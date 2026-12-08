@@ -2,6 +2,16 @@
 
 Primeira edição de desenvolvimento, **0.1.0-alpha.3**, para montar uma automação local de consoles com ESP32, ESP-NOW e RetroTINK 4K. É uma edição paralela: não utiliza os vínculos, a pinagem específica ou os backups da instalação pessoal do autor.
 
+## Como a automação identifica o console
+
+Quando você liga um console, o switch seleciona a entrada dele. A automação lê o sinal elétrico que indica essa seleção. Se o switch estiver ligado à própria central, ela faz a leitura. Se estiver em outro ponto do setup, um segundo ESP32 com a firmware de leitor envia a entrada ativa à central por ESP-NOW. Você associa cada entrada a um console e a um número de preset na interface web. A central envia esse número por serial ao RetroTINK 4K, que carrega o preset correspondente do cartão SD.
+
+**Switches SCART da Otaku Games.** A edição oferece os modos `SCART6` e `SCART10` para os modelos automáticos de **6 e 10 entradas**. Eles são a referência do tutorial SCART. Nessa montagem, cada entrada tem um fio de detecção. Selecione o modelo em **Dispositivos** e confira na sua revisão da placa qual ponto muda de estado quando a entrada é selecionada. [Tutorial de solda SCART](docs/guias/02_Soldar_SCART.pdf) · [Modelos da Otaku Games](https://otaku-games.com/misc/rgb/scart-switches)
+
+**Outros switches.** Para aproveitar o mesmo leitor, o sinal medido precisa identificar *qual* entrada foi selecionada. Um indicador de alimentação, por exemplo, tem o mesmo estado em todas as portas. Em um switch com um indicador por entrada, meça o ponto em relação ao GND com a porta selecionada e desmarcada. Com níveis estáveis e compatíveis com os GPIOs de 3,3 V, use o modo com a quantidade de entradas adequada e configure se a seleção é indicada por nível alto ou baixo. Uma saída de 5 V requer adaptação antes do GPIO. Se o equipamento codificar as portas de outra forma, pode ser necessário adaptar o circuito ou a leitura na firmware. [Mapa e modos de leitura](docs/PINAGEM.md)
+
+O GComp e o gSCART têm modos próprios que leem três linhas codificadas. A opção `HDMI5` no leitor ESP32 é experimental. A edição genérica passou pelos testes de software e ainda aguarda validação em bancada. [Guia do GComp](docs/guias/03_GComp_ligacao_e_ajuste.pdf) · [Estado da validação](docs/VALIDACAO.md)
+
 ## Como nasceu
 
 Sou Thales Câmara, entusiasta de videogames retrô. Eu queria ligar um console e ver o meu setup escolher sozinho o perfil certo no RetroTINK. Conseguia imaginar como tudo deveria funcionar, mas ainda não tinha o conhecimento de programação para construir essa automação sozinho.
