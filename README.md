@@ -6,13 +6,15 @@ Primeira edição de desenvolvimento, **0.1.0-alpha.3**, para montar uma automa�
 
 Sou Thales Câmara, entusiasta de videogames retrô. Eu queria ligar um console e ver o meu setup escolher sozinho o perfil certo no RetroTINK. Conseguia imaginar como tudo deveria funcionar, mas ainda não tinha o conhecimento de programação para construir essa automação sozinho.
 
+Minha referência para começar foi o projeto **RT4k_HD15_serial_control**, de **svirant**. Ele mostrou como um Arduino pode usar a entrada selecionada em um switch para carregar o perfil correspondente no **RetroTINK 4K** por um comando serial. Foi essa ideia que eu quis levar para os ESP32 do meu setup. Também deixo meu agradecimento ao **Ludufri** pela inspiração no início do projeto. [Conheça o projeto de svirant](https://github.com/svirant/RT4k_HD15_serial_control).
+
 Foi assim que comecei a trabalhar com **Vibe Code**: descrevi o que queria, trouxe as medições e os problemas do meu setup e fui ajustando a ideia em conversa com o **ChatGPT e o Codex, da OpenAI**. Essa colaboração me ajudou a tirar um sonho da cabeça e transformá-lo em algo que outras pessoas também podem montar e adaptar. Um amigo programador também colaborou revisando e alterando uma versão anterior da firmware do meu setup. Agradeço a ele e às comunidades que tornaram este projeto possível.
 
 — Thales Câmara
 
 ## Monte a sua automação
 
-1. Baixe o [pacote de firmwares da alfa 3](distribuicao/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.3.zip).
+1. Baixe o [pacote de firmwares da alfa 3](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.3/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.3.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.3).
 2. Siga o [tutorial da central e do leitor](docs/guias/01_Central_e_leitor.pdf).
 3. Consulte o tutorial de ligação do seu switch: [SCART](docs/guias/02_Soldar_SCART.pdf) ou [GComp](docs/guias/03_GComp_ligacao_e_ajuste.pdf).
 

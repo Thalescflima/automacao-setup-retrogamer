@@ -27,3 +27,7 @@ A central descarta mensagens repetidas antes de atualizar o estado online e conf
 ## 2026-12-08 — primeira publicação pública
 
 Thales Câmara publicou a edição genérica com as duas firmwares ESP32, os três tutoriais de instalação em PDF e os créditos de desenvolvimento. A [primeira execução dos testes no GitHub Actions](https://github.com/Thalescflima/automacao-setup-retrogamer/actions/runs/48168119170) passou. A validação em bancada continua pendente.
+
+## 2026-12-08 — referências de origem e distribuição
+
+O README e os créditos identificam o projeto de svirant, o suporte a perfis do RetroTINK 4K e a inspiração de Ludufri. O link de instalação no README aponta para o pacote das duas firmwares em Releases.
