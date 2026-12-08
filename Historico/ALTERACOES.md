@@ -23,3 +23,7 @@ A suíte exercita os GPIOs simulados de SCART6, SCART8, SCART10 e HDMI5 em níve
 O projeto lê indicadores de seleção dos switches. AV, S-Video, YPbPr e RGBs são descrições de entrada. O simulador injeta níveis lógicos e amostras de tensão no código leitor. O rádio físico, os níveis reais nos conectores e o carregamento do preset pelo RetroTINK permanecem sem validação de bancada nesta edição.
 
 A central descarta mensagens repetidas antes de atualizar o estado online e confere o perfil atual antes de transmitir um comando SVS enfileirado.
+
+## 2026-12-08 — primeira publicação pública
+
+Thales Câmara publicou a edição genérica com as duas firmwares ESP32, os três tutoriais de instalação em PDF e os créditos de desenvolvimento. A [primeira execução dos testes no GitHub Actions](https://github.com/Thalescflima/automacao-setup-retrogamer/actions/runs/48168119170) passou. A validação em bancada continua pendente.

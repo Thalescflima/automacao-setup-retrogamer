@@ -9,8 +9,10 @@
 - Fontes da instalação pessoal comparadas com o início do trabalho: inalteradas. Nenhum ESP foi regravado nesta etapa.
 - Scripts Python verificados e imagens USB conferidas por SHA-256, sem abrir portas seriais.
 
+A [primeira execução do GitHub Actions](https://github.com/Thalescflima/automacao-setup-retrogamer/actions/runs/48168119170) passou em 8 de dezembro de 2026.
+
 ## Pendente no equipamento
 
-Gravação em placas de teste, primeiro acesso Wi-Fi e persistência após desligar, descoberta/associação real dos leitores genéricos, pinagem nova, leitura dos modelos em switches físicos, OLED físico com nome personalizado, seleção SVS real e OTA desta edição no ESP32. O CI está preparado, mas ainda não foi executado em uma conta GitHub.
+Gravação em placas de teste, primeiro acesso Wi-Fi e persistência após desligar, descoberta/associação real dos leitores genéricos, pinagem nova, leitura dos modelos em switches físicos, OLED físico com nome personalizado, seleção SVS real e OTA desta edição no ESP32.
 
 Os testes de software não tornam a montagem HDMI dos LEDs eletricamente validada. O suporte HDMI continua experimental. Esta distribuição é uma alfa para revisão e bancada.
