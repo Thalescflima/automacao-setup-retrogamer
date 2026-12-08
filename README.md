@@ -1,10 +1,14 @@
 # Automação Setup — edição genérica
 
-Primeira edição de desenvolvimento, **0.1.0-alpha.3**, para montar uma automação local de consoles com ESP32, ESP-NOW e RetroTINK 4K. É uma edição paralela: não utiliza os vínculos, a pinagem específica ou os backups da instalação pessoal do autor.
+Com esta automação, ligar o videogame também seleciona o perfil de imagem dele no **RetroTINK 4K**. O projeto usa um **ESP32** para acompanhar a entrada ativa de um switch **SCART**, como os da Otaku Games de 6 e 10 entradas, ou de um switch de **vídeo componente (YPbPr)**, como o GComp. O switch cuida da comutação do vídeo. A automação lê o indicador elétrico da porta selecionada e identifica o console que você cadastrou nela.
+
+Por exemplo, você pode cadastrar um **Super Nintendo** na entrada 2 do SCART e um **PlayStation 2** na entrada 3 do GComp, cada um com seu próprio preset. Quando o GComp seleciona a entrada 3, a central mostra que o PlayStation 2 está ativo e envia ao RetroTINK o comando para carregar o preset correspondente do cartão SD. Assim, a troca de console também troca a configuração de imagem.
+
+Você configura o setup pela **interface web da central**, no navegador do celular ou do computador. Nela, você escolhe o modelo de cada switch, dá nome e descrição às entradas, associa cada console ao número do preset e acompanha qual porta está ativa. Um switch pode ser lido diretamente pela central. Para acrescentar outro em um ponto diferente do setup, instale nele um ESP32 com a firmware de leitor e vincule-o pela interface. O leitor comunica as mudanças de entrada à central por **ESP-NOW**.
+
+A **0.1.0-alpha.3** é a primeira edição pública de desenvolvimento. Ela tem pinagem, vínculos entre as placas e backups próprios para que cada pessoa possa montar e configurar seu setup. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.3)
 
 ## Como a automação identifica o console
-
-Quando você liga um console, o switch seleciona a entrada dele. A automação lê o sinal elétrico que indica essa seleção. Se o switch estiver ligado à própria central, ela faz a leitura. Se estiver em outro ponto do setup, um segundo ESP32 com a firmware de leitor envia a entrada ativa à central por ESP-NOW. Você associa cada entrada a um console e a um número de preset na interface web. A central envia esse número por serial ao RetroTINK 4K, que carrega o preset correspondente do cartão SD.
 
 **Switches SCART da Otaku Games.** A edição oferece os modos `SCART6` e `SCART10` para os modelos automáticos de **6 e 10 entradas**. Eles são a referência do tutorial SCART. Nessa montagem, cada entrada tem um fio de detecção. Selecione o modelo em **Dispositivos** e confira na sua revisão da placa qual ponto muda de estado quando a entrada é selecionada. [Tutorial de solda SCART](docs/guias/02_Soldar_SCART.pdf) · [Modelos da Otaku Games](https://otaku-games.com/misc/rgb/scart-switches)
 

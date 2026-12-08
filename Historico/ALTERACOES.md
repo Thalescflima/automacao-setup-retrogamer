@@ -35,3 +35,7 @@ O README e os créditos identificam o projeto de svirant, o suporte a perfis do 
 ## 2026-12-08 — equipamentos de referência e guia da primeira release
 
 O README identifica os switches SCART de seis e dez entradas da Otaku Games e explica como avaliar os sinais de seleção de outros equipamentos. As notas da alfa 3 descrevem as placas compatíveis, os arquivos USB e de atualização e o percurso da primeira instalação.
+
+## 2026-12-08 — apresentação do projeto
+
+A abertura do README explica a detecção em switches SCART e de vídeo componente, a associação de portas e presets pela interface web e o uso de leitores ESP32 remotos.
