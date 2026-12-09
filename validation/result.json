@@ -1,19 +1,17 @@
 {
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
+  "date_utc": "2026-12-09",
   "native_tests": 29,
-  "web_tests": 11,
+  "web_tests": 14,
   "builds": {
     "Central_Generica": true,
     "Leitor_Generico": true
   },
   "physical_test_completed": false,
-  "personal_sources_unchanged": true,
   "browser_preview_checks": [
-    "rename via button",
-    "persistence after reload",
-    "SCART10 + separate VGA",
-    "name in OLED preview",
-    "default name restored"
+    "SCART10 exibe dez entradas com VGA desligado",
+    "VGA oculto no painel e no menu após salvar e recarregar"
   ],
-  "github_ci_executed": false
+  "usb_and_ota_verified": true,
+  "embedded_web_verified": true
 }

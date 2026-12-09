@@ -43,3 +43,7 @@ A abertura do README explica a detecção em switches SCART e de vídeo componen
 ## 2026-12-08 — convite à personalização
 
 O README convida a comunidade a adaptar o código e os guias, publicar novos tutoriais e usar o repositório como referência em uma conversa com IA sobre a própria montagem.
+
+## 2026-12-09 — VGA opcional na central
+
+O controle da entrada VGA passou para Configurações. Desativá-la oculta o item do menu e o cartão de conexão independente, preserva o perfil VGA e mantém as portas do switch. A contagem de entradas da central usa o modelo selecionado.

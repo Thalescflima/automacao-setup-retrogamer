@@ -4,7 +4,6 @@ render=function(){genericBaseRender();
  document.title='Automação Setup · '+state.automationName;
  const title=document.querySelector('header h1');if(title)title.textContent=state.automationName;
  const mark=document.querySelector('.brand b');if(mark)mark.textContent=state.automationName.trim().split(/\s+/).slice(0,2).map(n=>n[0]).join('').toUpperCase();
- if(!state.vgaEnabled){document.querySelector('[data-vga-card]')?.remove();if(location.hash==='#vga'){location.hash='inicio';return;}}
  if(location.hash==='#config'){
   const panel=document.createElement('section');panel.className='panel';panel.innerHTML='<h3>Nome da automação</h3><p>'+esc(state.automationName)+'</p><button data-action="automationName">Alterar nome da automação</button><p class="muted">Aparece na interface e na apresentação do OLED. Fica salvo no backup.</p>';
   document.querySelector('.settings')?.prepend(panel);
@@ -15,15 +14,40 @@ render=function(){genericBaseRender();
  }
 };
 function modelOptions(selected,central,role=4){return Object.keys(models).filter(n=>(central||n!=='NONE')).map(n=>'<option value="'+n+'" '+(n===selected?'selected':'')+'>'+({NONE:'Somente central (sem switch local)',GCOMP:'GComp — 8 entradas codificadas',GSCART:'GSCART — 8 entradas codificadas',HDMI5:'HDMI — 5 entradas (experimental)'}[n]||n)+'</option>').join('');}
-function moduleFields(m,central,role=4){return input('Nome do dispositivo','name',m.name,'text','required maxlength="60"')+'<label>Tipo de switch<select name="model">'+modelOptions(m.model,central,role)+'</select></label>'+check('Sinal ativo em nível alto (entradas digitais)','activeHigh',m.activeHigh)+input('Limiar das linhas codificadas GComp/GSCART (mV)','thresholdMv',m.thresholdMv,'number','required min="100" max="3300"')+(central?check('Habilitar entrada VGA independente (GPIO16)','vgaEnabled',state.vgaEnabled):'')+check('Pausar automação deste dispositivo','paused',m.paused)+'<p class="notice">Ao trocar o tipo de switch, as entradas são recriadas. Confira o mapa de ligação antes de conectar os fios. Mudar o limiar analógico não altera o limite elétrico das entradas digitais.</p>';}
-function applyModuleFields(m,f){const model=f.get('model'),vga=m.id===1?f.has('vgaEnabled'):false,changed=m.model!==model,oldVga=m.id===1&&state.vgaEnabled?structuredClone(m.ports[vgaIndex(m)]):null;
- if(changed){m.ports=moduleData(m.id,m.name,model).ports;}else if(m.id===1&&state.vgaEnabled)m.ports=m.ports.slice(0,models[m.model]);
+function moduleFields(m,central,role=4){return input('Nome do dispositivo','name',m.name,'text','required maxlength="60"')+'<label>Tipo de switch<select name="model">'+modelOptions(m.model,central,role)+'</select></label>'+check('Sinal ativo em nível alto (entradas digitais)','activeHigh',m.activeHigh)+input('Limiar das linhas codificadas GComp/GSCART (mV)','thresholdMv',m.thresholdMv,'number','required min="100" max="3300"')+check('Pausar automação deste dispositivo','paused',m.paused)+'<p class="notice">Ao trocar o tipo de switch, as entradas são recriadas. Confira o mapa de ligação antes de conectar os fios. Mudar o limiar analógico não altera o limite elétrico das entradas digitais.</p>';}
+function clearVgaSignal(central){
+ const index=vgaIndex(central);
+ if(selected?.id===1&&selected.index===index)selected=null;
+ if(signals[1]===index)delete signals[1];
+}
+function setVgaEnabled(enabled){
+ if(state.vgaEnabled===enabled)return;
+ const central=state.modules.find(m=>m.id===1);
+ if(enabled){
+  const port=state.savedVgaPort||{...makePort(central.model,vgaIndex(central)),name:'VGA',signal:'RGBHV (VGA)'};
+  central.ports.push(port);
+  delete state.savedVgaPort;
+ }else{
+  clearVgaSignal(central);
+  state.savedVgaPort=central.ports.pop();
+ }
+ state.vgaEnabled=enabled;
+}
+function applyModuleFields(m,f){
+ const model=f.get('model');
+ if(m.model!==model){
+  const vga=m.id===1&&state.vgaEnabled?m.ports[vgaIndex(m)]:null;
+  m.ports=moduleData(m.id,m.name,model).ports;
+  if(vga)m.ports.push(vga);
+ }
  m.model=model;m.name=f.get('name').trim();m.paused=f.has('paused');m.activeHigh=f.has('activeHigh');m.thresholdMv=Number(f.get('thresholdMv'));
- if(m.id===1){state.vgaEnabled=vga;if(vga){const p=oldVga||moduleData(1,'','SCART10').ports[0];if(!oldVga){p.name='VGA';p.signal='RGBHV (VGA)';p.p1=models[model]+1;p.p2=models[model]+51;}m.ports.push(p);}}
  if(selected?.id===m.id)selected=null;delete signals[m.id];
 }
 editModule=function(id){const m=state.modules.find(m=>m.id===id);const rt=typeof deviceRuntime!=='undefined'?deviceRuntime?.modules.find(x=>x.id===id):null;openEditor('Configurar dispositivo',moduleFields(m,id===1,rt?.firmwareRole||4),f=>applyModuleFields(m,f));};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.action==='vgaSettings'){
+  openEditor('Entrada VGA independente',check('Ativar entrada VGA','vgaEnabled',state.vgaEnabled),f=>setVgaEnabled(f.has('vgaEnabled')));
+ }
  if(b.dataset.action==='automationName'){openEditor('Nome da automação',input('Nome exibido','automationName',state.automationName,'text','required maxlength="60"')+'<p>Nome padrão: Thales Câmara. O endereço de rede continua automacao-setup.local.</p>',f=>{let name=f.get('automationName').trim();if(!name)throw Error('Informe um nome.');state.automationName=name;});}
  if(b.dataset.action==='pairDiscovered'){
   const mac=b.dataset.mac,role=Number(b.dataset.role),unpaired=state.modules.filter(m=>m.id>1&&!deviceRuntime?.modules.find(x=>x.id===m.id)?.paired);

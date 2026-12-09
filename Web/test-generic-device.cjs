@@ -11,4 +11,13 @@ vm.runInContext(fs.readFileSync(__dirname+'/device.js','utf8'),c);
  const button={dataset:{action:'pairDiscovered',mac:'AA:BB:CC:DD:EE:FF',role:'4'}};for(const h of handlers)await h({target:{closest:()=>button},preventDefault(){},stopImmediatePropagation(){}});
  const form={fields:{target:'new',name:'Leitor da Sala',model:'SCART10',activeHigh:'on',thresholdMv:'1700'}};await nodes.get('#editor').onsubmit({preventDefault(){},target:form});
  assert.equal(current.modules[1].model,'SCART10');assert.equal(current.modules[1].thresholdMv,1700);let pair=requests.findIndex(x=>x.url==='/api/action'&&JSON.parse(x.options.body).action==='pair');assert(pair>0);assert.equal(JSON.parse(requests[pair].options.body).id,2);assert(requests.slice(0,pair).some(x=>x.url==='/api/config'&&x.options.method==='POST'&&JSON.parse(x.options.body).modules.length===2));assert(vm.runInContext('pendingPair===null',c));console.log('PASS associacao pelo formulario salva o modelo antes de vincular o identificador');
+ const configVga={dataset:{action:'vgaSettings'}};
+ for(const handler of handlers)await handler({target:{closest:()=>configVga},preventDefault(){},stopImmediatePropagation(){}});
+ for(const enabled of [true,false]){
+  await nodes.get('#editor').onsubmit({preventDefault(){},target:{fields:enabled?{vgaEnabled:'on'}:{}}});
+  assert.equal(current.vgaEnabled,enabled);
+  assert.equal(current.modules[0].ports.length,Number(enabled));
+  assert.equal(current.modules[1].ports.length,10);
+ }
+ console.log('PASS configuração VGA é gravada na central e preserva o leitor');
 })().catch(e=>{console.error(e);process.exitCode=1});

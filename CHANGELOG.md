@@ -1,5 +1,9 @@
 # Registro de alterações
 
+## 0.1.0-alpha.4 — VGA opcional na central
+
+O VGA vem desativado em instalações novas. Para usá-lo, abra **Configurações → Entrada VGA independente**, habilite a entrada e salve. O painel e o menu passam a exibi-la separadamente. Desativá-la guarda o console e seus presets para a próxima ativação. A contagem do switch continua correspondendo às entradas físicas do modelo. Quem já usava VGA mantém a escolha ao atualizar pela interface.
+
 ## 0.1.0-alpha.1
 
 - Edição genérica independente, sem modificar a instalação pessoal.

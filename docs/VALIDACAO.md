@@ -1,9 +1,9 @@
-# Validação da edição genérica 0.1.0-alpha.3
+# Validação da edição genérica 0.1.0-alpha.4
 
 - Central ESP32 e leitor ESP32: compilados no ambiente Linux local com as versões documentadas.
 - 29 verificações C++ passaram: leitura de entradas, modelos, polaridade, vínculo, configuração real, seleção e isolamento da edição OTA, retransmissão/cancelamento e integridade de atualização.
-- 11 testes JavaScript passaram: nome padrão e editável, persistência, escape de texto, modelos locais, VGA opcional, troca de tipo de leitor e validação de backup/SVS.
-- Prévia testada no navegador: alteração para Sala Retrô, recarga com nome mantido, central SCART10 com dez entradas e VGA separada, nome no OLED simulado e retorno ao nome padrão Thales Câmara.
+- 14 testes JavaScript passaram. Os casos de VGA cobrem a gravação pela interface, a visibilidade no menu e no painel, o acesso direto, a contagem das entradas SCART e a recuperação do perfil ao reativar.
+- Na prévia da alfa 4, a central SCART10 exibiu dez entradas com o VGA desativado. Após salvar e recarregar, o painel e o menu mantiveram o VGA oculto.
 - Matriz de sinais: 2.752 estados digitais, 16 códigos GComp/GSCART, escolha de preset nos dois perfis, expiração VGA e descarte de pacote repetido de leitor offline.
 - Recursos comprimidos da firmware comparados byte a byte com as fontes Web.
 - Fontes da instalação pessoal comparadas com o início do trabalho: inalteradas. Nenhum ESP foi regravado nesta etapa.

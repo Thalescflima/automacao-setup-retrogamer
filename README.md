@@ -6,7 +6,7 @@ Por exemplo, você pode cadastrar um **Super Nintendo** na entrada 2 do SCART e 
 
 Você configura o setup pela **interface web da central**, no navegador do celular ou do computador. Nela, você escolhe o modelo de cada switch, dá nome e descrição às entradas, associa cada console ao número do preset e acompanha qual porta está ativa. Um switch pode ser lido diretamente pela central. Para acrescentar outro em um ponto diferente do setup, instale nele um ESP32 com a firmware de leitor e vincule-o pela interface. O leitor comunica as mudanças de entrada à central por **ESP-NOW**.
 
-A **0.1.0-alpha.3** é a primeira edição pública de desenvolvimento. Ela tem pinagem, vínculos entre as placas e backups próprios para que cada pessoa possa montar e configurar seu setup. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.3)
+Na **0.1.0-alpha.4**, o painel mostra as entradas do switch instalado. Quem usa VGA pode ativá-lo em Configurações e associar um preset a essa entrada independente. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.4)
 
 ## Como a automação identifica o console
 
@@ -45,7 +45,7 @@ Ao distribuir cópias ou partes substanciais do código ou da documentação ori
 
 ## Monte a sua automação
 
-1. Baixe o [pacote de firmwares da alfa 3](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.3/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.3.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.3).
+1. Baixe o [pacote de firmwares da alfa 4](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.4/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.4.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.4).
 2. Siga o [tutorial da central e do leitor](docs/guias/01_Central_e_leitor.pdf).
 3. Consulte o tutorial de ligação do seu switch: [SCART](docs/guias/02_Soldar_SCART.pdf) ou [GComp](docs/guias/03_GComp_ligacao_e_ajuste.pdf).
 
@@ -61,12 +61,16 @@ Esta alfa foi compilada para duas placas ESP32 e validada por simulação. A edi
 - OLED opcional somente na central; leitores adjacentes sem tela. Botão físico opcional, VGA local opcional e indicação da entrada ativa.
 - **Configurações → Alterar nome da automação**. O nome inicial é **Thales Câmara**; o usuário pode substituí-lo por até 60 caracteres. O nome aparece no título, cabeçalho, monograma e OLED e é incluído nos backups. O crédito de autoria no rodapé é independente do nome do setup.
 
+## Experimente a interface antes de instalar
+
+Com o código do repositório e o Node.js instalado, execute `node Web/preview.cjs` na pasta do projeto. Abra `http://127.0.0.1:8780` no navegador. A prévia simula a central e guarda as escolhas no próprio navegador.
+
 ## Começar
 
 1. Leia [o mapa de ligação](docs/PINAGEM.md) e escolha o hardware compatível.
 2. Instale a imagem **Central_Generica** em um ESP32-WROOM-32 com Flash de 4 MB.
 3. Conecte ao Wi-Fi `Automacao-Setup`, senha `Setup1234`, e abra `http://192.168.4.1`.
-4. Em Dispositivos, configure a central: somente coordenadora, SCART6/8/10, GComp ou GSCART. Habilite VGA separada apenas se instalada.
+4. Em Dispositivos, configure a central: somente coordenadora, SCART6/8/10, GComp ou GSCART. O VGA da central fica desligado por padrão. Para usar o GPIO16, abra **Configurações → Entrada VGA independente → Configurar VGA**, marque **Ativar entrada VGA** e salve. A entrada aparece separadamente no painel e no menu. Desativá-la guarda o perfil VGA para a próxima ativação.
 5. Em Configurações, busque e selecione sua rede doméstica. O acesso passa a ser `http://automacao-setup.local`; o ponto de acesso próprio desliga ao conectar e retorna se a rede ficar indisponível.
 6. Instale **Leitor_Generico** em outro ESP32. Em Dispositivos → Leitores encontrados, clique em Vincular e selecione o tipo de switch. É possível usar um dispositivo previamente cadastrado ou criar um novo. O identificador aparece para distinguir placas, mas não precisa ser digitado.
 7. Cadastre os consoles e crie os arquivos de preset correspondentes no cartão do RetroTINK.

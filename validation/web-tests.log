@@ -6,7 +6,10 @@ PASS todos os modelos locais com e sem VGA
 PASS SCART10 com VGA separada e perfis 111/161
 PASS leitor pode trocar de SCART6 para GComp pela interface
 PASS faixas SVS e esquema pessoal recusados
-8 testes Web genericos aprovados
+PASS VGA desligada fica fora do painel, da navegação e do atalho direto
+PASS configuração VGA conserva entradas SCART, seleção e perfil ao desligar e religar
+10 testes Web genericos aprovados
 PASS interface embarcada recebe configuracao v2 e descoberta real via API
 PASS nome personalizado persistido na API sem token no backup
 PASS associacao pelo formulario salva o modelo antes de vincular o identificador
+PASS configuração VGA é gravada na central e preserva o leitor

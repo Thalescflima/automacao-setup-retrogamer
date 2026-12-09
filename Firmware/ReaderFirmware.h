@@ -9,7 +9,7 @@
 #include "ReaderRemoteUpdate.h"
 using namespace SetupCore;
 constexpr bool CENTRAL=false;
-constexpr char READER_BUILD[]="generic-alpha3-reader";
+constexpr char READER_BUILD[]="generic-alpha4-reader";
 // Mesmo circuito validado na central: selecionada HIGH, divisor externo para GND.
 constexpr uint16_t SCART_ACTIVE_HIGH_MASK=0x3ff;
 #include "HardwareInputs.h"
