@@ -1,5 +1,9 @@
 # Alterações — edição genérica
 
+## 2026-12-10 — recibo de transmissão
+
+A central publica o recibo de transmissão serial em `GET /api/status`, no campo `profileTx`. O indicador `sent` vincula módulo, porta, modo e número de preset à transmissão concluída pela UART. O protocolo do leitor permanece compatível com a alfa 4. A confirmação de carregamento do preset dentro do RetroTINK requer retorno do equipamento.
+
 ## 2026-12-07 — base alfa
 
 Criadas central/leitor configuráveis, nome editável, isolamento da edição, fontes para GitHub e imagens compiladas. Testes iniciais: 33 C++ e 11 JavaScript. Validação física pendente.

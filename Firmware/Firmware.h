@@ -73,6 +73,17 @@ ResetGesture resetGesture;
 SvsTest serialTest;
 RemoteUpdate::ImageGuard centralImageGuard;bool centralUploadStarted=false,centralUploadValid=false;
 Selection selected;
+Selection txSelection;
+uint8_t txMode=0;
+uint16_t confirmedPreset=0;
+uint32_t txSequence=0;
+bool sendCurrent(uint16_t profile){
+ char line[40];int n=snprintf(line,sizeof(line),"\rSVS CURRENT INPUT=%u\r\n",profile);
+ if(Serial2.write((const uint8_t*)line,n)!=size_t(n))return false;
+ Serial2.flush(true);
+ txSelection=selected;txMode=engine.mode;confirmedPreset=profile;++txSequence;
+ return true;
+}
 uint16_t queuedProfile=0,lastSentProfile=0,transmittingProfile=0;
 uint32_t txAt=0,decisionAt=0;uint8_t txPhase=0;
 String recent[12];uint8_t eventCount=0;
@@ -177,7 +188,7 @@ void serviceButton(){if(!CENTRAL)return;
 }
 void serviceSelection(){uint32_t now=millis();engine.tick(now);
  for(int i=1;i<9;i++)if(engine.modules[i].online&&elapsed(now,engine.modules[i].lastSeen,OFFLINE_MS)){engine.modules[i].online=false;record("Leitor "+String(i+1)+" desconectado");decisionAt=now;}
- if(serialTest.active){uint8_t previousPhase=serialTest.phase;uint8_t command=serialTest.tick(now);
+ if(serialTest.active){confirmedPreset=0;uint8_t previousPhase=serialTest.phase;uint8_t command=serialTest.tick(now);
   if(command==1){Serial2.printf("\rSVS NEW INPUT=%u\r\n",serialTest.profile);record("Teste serial: SVS NEW INPUT="+String(serialTest.profile));}
   else if(command==2){Serial2.printf("\rSVS CURRENT INPUT=%u\r\n",serialTest.profile);lastSentProfile=serialTest.profile;if(previousPhase==1)record("Teste serial: SVS CURRENT INPUT="+String(serialTest.profile));}
   else if(command==3){queuedProfile=0;txPhase=0;transmittingProfile=0;lastSentProfile=0;decisionAt=now;record("Teste serial encerrado; automacao retomada");}
@@ -185,19 +196,20 @@ void serviceSelection(){uint32_t now=millis();engine.tick(now);
  }
  if(!elapsed(now,decisionAt,180))return;
  Selection next=engine.select();uint16_t profile=engine.profile(next);
+ if(next!=selected||txMode!=engine.mode||profile!=confirmedPreset)confirmedPreset=0;
  if(next!=selected){selected=next;if(config["wake"]|true)lastActivity=now;queuedProfile=profile;}
  else if(profile&&profile!=lastSentProfile&&profile!=transmittingProfile)queuedProfile=profile;
  if(!profile){queuedProfile=0;txPhase=0;transmittingProfile=0;return;}
  if(!elapsed(now,bootAt,config["startup"]|1500))return;
  if(txPhase==1&&elapsed(now,txAt,300)){
-  if(transmittingProfile==profile){Serial2.printf("\rSVS CURRENT INPUT=%u\r\n",profile);lastSentProfile=profile;record("Perfil enviado · SVS "+String(profile));}
+  if(transmittingProfile==profile&&sendCurrent(profile)){lastSentProfile=profile;record("Perfil enviado · SVS "+String(profile));}
   txPhase=0;transmittingProfile=0;txAt=now;
  }
  if(!txPhase&&queuedProfile&&elapsed(now,txAt,300)){
   if(queuedProfile!=profile){queuedProfile=profile;return;}
   transmittingProfile=queuedProfile;queuedProfile=0;Serial2.printf("\rSVS NEW INPUT=%u\r\n",transmittingProfile);txPhase=1;txAt=now;
  }
- if(KEEPALIVE_MS&&!txPhase&&!queuedProfile&&lastSentProfile==profile&&elapsed(now,txAt,KEEPALIVE_MS)){Serial2.printf("\rSVS CURRENT INPUT=%u\r\n",profile);txAt=now;}
+ if(KEEPALIVE_MS&&!txPhase&&!queuedProfile&&lastSentProfile==profile&&elapsed(now,txAt,KEEPALIVE_MS)){sendCurrent(profile);txAt=now;}
 }
 void accessPoint(bool enabled){if(enabled==apOn)return;if(enabled){WiFi.mode(WIFI_AP_STA);WiFi.softAPConfig(IPAddress(192,168,4,1),IPAddress(192,168,4,1),IPAddress(255,255,255,0));apOn=WiFi.softAP("Automacao-Setup","Setup1234",6);}else{WiFi.softAPdisconnect(true);WiFi.mode(WIFI_STA);apOn=false;}record(enabled?"Wi-Fi de configuração disponível":"Wi-Fi próprio desativado");}
 void serviceNetwork(){bool connected=WiFi.status()==WL_CONNECTED;bool scanning=WiFi.scanComplete()==WIFI_SCAN_RUNNING;
@@ -226,7 +238,11 @@ void serviceOled(){
 void jsonReply(JsonDocument&doc,int status=200){String out;serializeJson(doc,out);web.send(status,"application/json; charset=utf-8",out);}
 void errorReply(const char*message,int code=400){JsonDocument d;d["error"]=message;jsonReply(d,code);}
 bool authorized(){if(web.header("X-Setup-Token")!=adminToken){errorReply("Sessão inválida. Atualize a página.",403);return false;}String origin=web.header("Origin");if(origin.length()&&origin!=String("http://")+web.hostHeader()){errorReply("Origem inválida",403);return false;}return true;}
-void runtimeReply(){JsonDocument d;d["firmwareBuild"]="generic-alpha4-central";d["automationName"]=config["automationName"];d["preview"]=false;d["serialTestActive"]=serialTest.active;d["serialTestProfile"]=serialTest.profile;d["serialTestPhase"]=serialTest.phase;d["radioReady"]=radioReady;d["rawScartHigh"]=rawScartLevels();d["rawVgaHigh"]=digitalRead(VGA_PIN)==HIGH;d["scartActiveHighMask"]=(moduleConfig(1)["activeHigh"]|true)?((1U<<modelPorts(modelNumber(moduleConfig(1)["model"]|"NONE")))-1):0;d["filesystemReady"]=fsReady;d["mode"]=engine.mode;d["button"]=config["button"]|false;d["paused"]=engine.paused;d["selectedId"]=selected.module<0?0:selected.module+1;d["selectedPort"]=selected.port;d["lastSent"]=lastSentProfile;d["heap"]=ESP.getFreeHeap();d["uptime"]=millis();d["ap"]=apOn;d["connected"]=WiFi.status()==WL_CONNECTED;d["ip"]=WiFi.localIP().toString();d["ssid"]=homeSsid;d["resetArmed"]=resetGesture.armed;
+void runtimeReply(){JsonDocument d;d["firmwareBuild"]="generic-alpha5-central";d["automationName"]=config["automationName"];d["preview"]=false;d["serialTestActive"]=serialTest.active;d["serialTestProfile"]=serialTest.profile;d["serialTestPhase"]=serialTest.phase;d["radioReady"]=radioReady;d["rawScartHigh"]=rawScartLevels();d["rawVgaHigh"]=digitalRead(VGA_PIN)==HIGH;d["scartActiveHighMask"]=(moduleConfig(1)["activeHigh"]|true)?((1U<<modelPorts(modelNumber(moduleConfig(1)["model"]|"NONE")))-1):0;d["filesystemReady"]=fsReady;d["mode"]=engine.mode;d["button"]=config["button"]|false;d["paused"]=engine.paused;d["selectedId"]=selected.module<0?0:selected.module+1;d["selectedPort"]=selected.port;d["lastSent"]=lastSentProfile;d["heap"]=ESP.getFreeHeap();d["uptime"]=millis();d["ap"]=apOn;d["connected"]=WiFi.status()==WL_CONNECTED;d["ip"]=WiFi.localIP().toString();d["ssid"]=homeSsid;d["resetArmed"]=resetGesture.armed;
+ auto receipt=d["profileTx"].to<JsonObject>();
+ receipt["sent"]=!serialTest.active&&!engine.paused&&confirmedPreset&&txSelection==selected&&txMode==engine.mode&&confirmedPreset==engine.profile(selected);
+ receipt["module"]=txSelection.module+1;receipt["port"]=txSelection.port;receipt["mode"]=txMode;
+ receipt["preset"]=confirmedPreset;receipt["seq"]=txSequence;receipt["boot"]=bootId;
  auto ms=d["modules"].to<JsonArray>();for(int i=0;i<9;i++)if(engine.modules[i].configured){auto m=ms.add<JsonObject>();m["id"]=i+1;m["online"]=engine.modules[i].online;m["mask"]=engine.modules[i].mask;m["paired"]=i==0||!macEmpty(peerMac[i]);m["supportsOta"]=i>0&&readerOtaCapable[i];m["firmwareRole"]=readerFirmwareRole[i];m["bootId"]=engine.modules[i].session;}
  auto ds=d["discovered"].to<JsonArray>();for(auto&r:discovered){if(!r.seen||elapsed(millis(),r.seen,30000))continue;bool paired=false;for(int i=1;i<9;i++)if(!memcmp(peerMac[i],r.mac,6))paired=true;if(!paired){auto x=ds.add<JsonObject>();x["mac"]=macText(r.mac);x["role"]=r.role;x["board"]="ESP32";}}
  auto es=d["events"].to<JsonArray>();for(int i=0;i<eventCount;i++)es.add(recent[i]);jsonReply(d);}
@@ -275,7 +291,7 @@ void setupWeb(){const char*headers[]={"X-Setup-Token","Origin","Accept-Encoding"
   if(!(uri=="/index.html"||uri=="/app.js"||uri=="/device.js"||uri=="/logos.js"||uri=="/style.css"||uri.startsWith("/assets/"))){errorReply("Não encontrado",404);return;}
   File f=LittleFS.open(uri+".gz","r");if(!f){web.send(503,"text/plain","Recursos Web ausentes. Grave a imagem LittleFS correspondente.");return;}web.sendHeader("Cache-Control","no-store");web.sendHeader("X-Content-Type-Options","nosniff");web.streamFile(f,mime);f.close();});web.begin();}
 void firmwareSetup(){
- Serial.begin(115200);Serial.println("Automacao Setup central generic-alpha4-central");bootAt=lastActivity=millis();bootId=esp_random();adminToken=String(esp_random(),HEX)+String(esp_random(),HEX);prefs.begin("arpgen1",false);WiFi.persistent(false);WiFi.mode(WIFI_STA);WiFi.setSleep(false);
+ Serial.begin(115200);Serial.println("Automacao Setup central generic-alpha5-central");bootAt=lastActivity=millis();bootId=esp_random();adminToken=String(esp_random(),HEX)+String(esp_random(),HEX);prefs.begin("arpgen1",false);WiFi.persistent(false);WiFi.mode(WIFI_STA);WiFi.setSleep(false);
  rxQueue=xQueueCreate(20,sizeof(Inbox));remoteAckQueue=xQueueCreate(4,sizeof(RemoteUpdate::Packet));radioReady=rxQueue&&remoteAckQueue&&esp_now_init()==ESP_OK;if(radioReady)esp_now_register_recv_cb(receive);
  if(CENTRAL){fsReady=LittleFS.begin(true);loadConfig();Wire.begin(21,22);oledReady=screen.begin(SSD1306_SWITCHCAPVCC,0x3c,false,false);Serial2.begin(9600,SERIAL_8N1,-1,Hardware::TxPin);pinMode(BUTTON_PIN,INPUT_PULLUP);Hardware::begin();
   homeSsid=prefs.getString("ssid","");homePassword=prefs.getString("password","");WiFi.setHostname("automacao-setup");if(homeSsid.length())WiFi.begin(homeSsid.c_str(),homePassword.c_str());else accessPoint(true);setupWeb();record("Central iniciada");

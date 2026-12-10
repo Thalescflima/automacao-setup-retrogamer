@@ -6,7 +6,7 @@ Por exemplo, você pode cadastrar um **Super Nintendo** na entrada 2 do SCART e 
 
 Você configura o setup pela **interface web da central**, no navegador do celular ou do computador. Nela, você escolhe o modelo de cada switch, dá nome e descrição às entradas, associa cada console ao número do preset e acompanha qual porta está ativa. Um switch pode ser lido diretamente pela central. Para acrescentar outro em um ponto diferente do setup, instale nele um ESP32 com a firmware de leitor e vincule-o pela interface. O leitor comunica as mudanças de entrada à central por **ESP-NOW**.
 
-Na **0.1.0-alpha.4**, o painel mostra as entradas do switch instalado. Quem usa VGA pode ativá-lo em Configurações e associar um preset a essa entrada independente. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.4)
+A **0.1.0-alpha.5** acrescenta o recibo de transmissão do preset pela UART no campo `profileTx` da API de estado. Ele informa o módulo, a porta, o modo e o número SVS para o monitor de tela. Desde a alfa 4, o painel mostra as entradas do switch instalado. Quem usa VGA pode ativá-lo em Configurações e associar um preset a essa entrada independente. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.5)
 
 ## Como a automação identifica o console
 
@@ -45,7 +45,7 @@ Ao distribuir cópias ou partes substanciais do código ou da documentação ori
 
 ## Monte a sua automação
 
-1. Baixe o [pacote de firmwares da alfa 4](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.4/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.4.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.4).
+1. Baixe o [pacote de firmwares da alfa 5](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.5/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.5.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.5).
 2. Siga o [tutorial da central e do leitor](docs/guias/01_Central_e_leitor.pdf).
 3. Consulte o tutorial de ligação do seu switch: [SCART](docs/guias/02_Soldar_SCART.pdf) ou [GComp](docs/guias/03_GComp_ligacao_e_ajuste.pdf).
 
