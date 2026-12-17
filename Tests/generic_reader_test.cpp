@@ -42,7 +42,7 @@ void testSignalMatrix(){
  assert(!e.update(1,2,7,1,0,100,false));assert(!e.modules[1].online&&e.modules[1].lastSeen==0);
  std::cout<<"PASS matriz GPIO, sinais ambiguos, codigos ADC, perfis SVS, VGA e pacote repetido offline\n";
 }
-int main(){testSignalMatrix();for(auto pin:Hardware::DigitalPins)levels[pin]=LOW;fakeNow=0;firmwareSetup();assert(radioReady&&readerId==0&&readerModel==0&&readInput()==0);for(auto p:Hardware::DigitalPins)assert(modes[p]==INPUT);std::cout<<"PASS leitor inicia sem identidade inventada nem switch ativo\n";
+int main(){assert(!strcmp(modelName(3),"SCART10"));testSignalMatrix();for(auto pin:Hardware::DigitalPins)levels[pin]=LOW;fakeNow=0;firmwareSetup();assert(radioReady&&readerId==0&&readerModel==0&&readInput()==0);for(auto p:Hardware::DigitalPins)assert(modes[p]==INPUT);std::cout<<"PASS leitor inicia sem identidade inventada nem switch ativo\n";
  for(int model:{1,2,3,6}){readerModel=model;readerActiveHigh=true;for(int i=0;i<Hardware::ports(model);i++){levels[Hardware::DigitalPins[i]]=HIGH;assert(readInput()==(1U<<i));levels[Hardware::DigitalPins[i]]=LOW;}levels[32]=levels[33]=HIGH;assert(readInput()==0);levels[32]=levels[33]=LOW;}
  std::cout<<"PASS SCART6/8/10 e HDMI5 usam ordem padrao e rejeitam ambiguidade\n";
  readerModel=1;readerActiveHigh=false;for(auto p:Hardware::DigitalPins)levels[p]=HIGH;levels[Hardware::DigitalPins[2]]=LOW;assert(readInput()==4);for(auto p:Hardware::DigitalPins)levels[p]=LOW;readerActiveHigh=true;

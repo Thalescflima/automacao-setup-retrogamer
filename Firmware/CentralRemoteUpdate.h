@@ -36,7 +36,7 @@ void abortRemoteUpload(){
  if(remoteUpload.active){RemoteUpdate::Packet p;p.kind=RemoteUpdate::Abort;p.role=remoteUpload.role;p.session=remoteUpload.session;p.sequence=remoteUpload.sequence+1;p.crc=RemoteUpdate::checksum(p);esp_now_send(remoteUpload.mac,reinterpret_cast<const uint8_t*>(&p),sizeof(p));}
  remoteUpload.active=false;
 }
-bool remoteUploadAuthorized(){String origin=web.header("Origin");return web.header("X-Setup-Token")==adminToken&&(!origin.length()||origin==String("http://")+web.hostHeader());}
+bool remoteUploadAuthorized(){String origin=web.header("Origin");return adminToken.length()&&web.header("X-Setup-Token")==adminToken&&(!origin.length()||origin==String("http://")+web.hostHeader());}
 void receiveRemoteUpload(){
  auto&upload=web.upload();
  if(upload.status==UPLOAD_FILE_START){
@@ -44,8 +44,8 @@ void receiveRemoteUpload(){
   if(!remoteUploadAuthorized()){remoteUpload.error="Sessao ou origem invalida";return;}
   int id=web.arg("id").toInt();uint32_t size=web.arg("size").toInt();
   if(id<2||id>9||!moduleConfig(id)||!engine.modules[id-1].online||macEmpty(peerMac[id-1])){remoteUpload.error="Leitor indisponivel";return;}
-  if(!readerOtaCapable[id-1]||readerFirmwareRole[id-1]<1||readerFirmwareRole[id-1]>3){remoteUpload.error="Este leitor precisa receber o suporte remoto por USB uma vez";return;}
-  if(size<24||size>RemoteUpdate::MaximumImage){remoteUpload.error="Use somente a aplicacao .app.bin do leitor";return;}
+  if(!RemoteUpdate::acceptsReader(readerOtaCapable[id-1],readerFirmwareRole[id-1])){remoteUpload.error="Use um leitor genérico ESP32 com atualização remota";return;}
+  if(size<24||size>RemoteUpdate::MaximumImage){remoteUpload.error="Use o arquivo .ota.bin do leitor";return;}
   remoteUpload.id=id;remoteUpload.role=readerFirmwareRole[id-1];memcpy(remoteUpload.mac,peerMac[id-1],6);memcpy(remoteAckMac,remoteUpload.mac,6);remoteUpload.total=size;remoteUpload.session=esp_random();if(!remoteUpload.session)remoteUpload.session=1;
   remoteUpload.digest.begin();remoteUpload.active=true;
   RemoteUpdate::Packet p;p.kind=RemoteUpdate::Begin;p.role=remoteUpload.role;p.session=remoteUpload.session;p.value=size;

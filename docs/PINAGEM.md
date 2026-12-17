@@ -49,3 +49,25 @@ Todos os módulos usam ESP32-WROOM-32 / DevKit de 4 MB. Os leitores adjacentes n
 ## HDMI5 no leitor ESP32
 
 Utiliza as entradas digitais 1–5 (GPIO32,33,25,26,27). O modelo é escolhido na central, com a mesma firmware adjacente. A ligação aos indicadores do switch depende da eletrônica do equipamento; não há garantia de compatibilidade direta nem correção elétrica por software. Não transportar o mapa A0/D0 da edição antiga para o ESP32.
+
+## Botão e VGA da central
+
+Com a alimentação desligada, ligue o contato seco entre GPIO18 e GND. A entrada usa pull-up interno. Habilite o botão em OLED e perfis. Em Rede e acesso, escolha **Pulso** para alternar uma vez ao apertar ou **Chave com trava** para alternar em cada mudança de posição. A soltura em modo pulso é ignorada. A restauração exige o painel e a palavra RESTAURAR.
+
+Para VGA, use **Configurações > Entrada VGA independente > Configurar VGA > Ativar entrada VGA** e salve. O GPIO16 recebe somente presença ativa em alto. Prefira a saída lógica de presença do circuito. Pulsos breves podem escapar da amostragem. O último nível alto mantém a detecção por 200 ms. Não use linhas de cor, alimentação do conector nem a saída TX do RetroTINK.
+
+| Saída de presença identificada | Ligação ao GPIO16 |
+|---|---|
+| Digital 0 / 3,3 V com repouso definido | Sinal direto e GND comum |
+| Digital 0 / 5 V regulados | Saída para resistor de 10 kΩ, junção no GPIO16 e resistor de 15 kΩ da junção ao GND comum |
+
+O divisor entrega 3,0 V com 5,0 V na origem. Com o ESP desconectado, confirme a tensão da junção nos dois estados e os picos com osciloscópio. Para 3,3 V de alimentação, procure baixo até 0,825 V e alto de pelo menos 2,475 V, limitado a 3,3 V no projeto. Não use esse divisor em saída de 3,3 V. Consulte os [níveis elétricos da Espressif](https://documentation.espressif.com/ESP32_datasheet_en.pdf).
+
+## RetroTINK 4K com controle serial HD-15
+
+1. Desligue os equipamentos. Use um adaptador HD-15 identificado por números. Confira continuidade, pois o lado das soldas espelha a frente. Ligue TX2/GPIO17 da central ao **pino 15 (RX)** e GND ao terra de sinal identificado no adaptador. Deixe o pino 12 (TX do RT4K) e o RX do ESP livres. Use UART TTL 3,3 V, 9600 8N1. Evite ligar outra fonte de dados ao pino 15, inclusive DDC de um cabo VGA.
+2. Ajuste a imagem no RetroTINK e salve o perfil pelo próprio aparelho. No cartão do RetroTINK, copie o arquivo para `profile/svs/S101_SNES.rt4` se o painel indica SVS 101. Use a numeração completa mostrada no painel. A fórmula é 100 vezes o ID do módulo mais o número local do modo. O módulo 2 com número 1 usa S201. Mantenha só um arquivo por número e confira a extensão.
+3. Recoloque o cartão e habilite **Auto Load SVS** no menu de perfis do aparelho compatível. Selecione a entrada, confirme o número e observe a imagem. A central envia `SVS NEW INPUT=101` e depois `SVS CURRENT INPUT=101`. O recibo indica transmissão pela UART. Confira a aplicação no RetroTINK.
+4. Se o perfil falhar, confira a entrada, o modo ativo, o nome do arquivo e o pino 15. Para dois modos de imagem, prepare um arquivo por número enviado.
+
+Referências de [controle serial](https://retrotink-llc.github.io/firmware/4k-experimental.html), [perfis SVS](https://consolemods.org/wiki/RetroTINK-4K) e [projeto de svirant](https://github.com/svirant/RT4k_HD15_serial_control).

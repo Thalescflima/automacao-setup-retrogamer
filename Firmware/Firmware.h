@@ -29,20 +29,17 @@
 #include "OledBitmaps.h"
 #endif
 using namespace SetupCore;
-constexpr bool CENTRAL=MODULE_ROLE==0;
+
 #include "HardwareInputs.h"
 Hardware::Inputs hardwareInputs;
 constexpr auto& SCART_PINS=Hardware::DigitalPins;
-constexpr uint8_t GCOMP_PINS[]={36,39,34};
+
 constexpr uint8_t BUTTON_PIN=Hardware::ButtonPin,VGA_PIN=Hardware::VgaPin;
-// Seis fios ligados: selecionada HIGH, demais LOW. Divisores externos com resistor para GND.
-constexpr uint16_t CENTRAL_SCART_ACTIVE_HIGH_MASK=0x3f;
+
 constexpr uint32_t OFFLINE_MS=5000;
 // Reenvia SVS CURRENT INPUT do perfil atual; cobre o RT4K ligado ou reiniciado depois do console. 0 desativa.
+
 constexpr uint32_t KEEPALIVE_MS=2000;
-// Limiar do GComp no pino. 1650 mV para linhas de 3,3 V; com divisor 10k/15k em linhas de 5 V,
-// os 2,4 V do sketch do Nano viram ~1440 mV.
-constexpr uint16_t GCOMP_MV=1650;
 struct Inbox {Message message;uint8_t mac[6];};
 QueueHandle_t rxQueue=nullptr,remoteAckQueue=nullptr;
 bool readerOtaCapable[Modules]={};uint8_t readerFirmwareRole[Modules]={};
@@ -57,19 +54,15 @@ bool oledReady=false,fsReady=false,apOn=false,radioReady=false,mdnsReady=false,s
 uint32_t bootId=0,sequence=0,lastHeartbeat=0,bootAt=0,lastConfigSave=0,saveAt=0,rebootAt=0;
 uint8_t enrollmentTarget=0;
 uint32_t enrollmentUntil=0,scanAt=0,lastNetworkTry=0,lastFrame=0,lastActivity=0;
-String homeSsid,homePassword,adminToken;
+String homeSsid,homePassword,adminToken,accessKey,apName,apPassword,hostName;
+bool pulse=true;
 WifiPolicy wifiPolicy;
 uint8_t peerMac[Modules][6]={};
-uint8_t centralMac[6]={};bool linked=false,centralKnown=false,synced=false;
-uint8_t readerId=MODULE_ROLE==2?3:2,readerModel=MODULE_ROLE==2?5:3;
-uint8_t candidateMac[6]={};bool candidateFound=false,ambiguousCentral=false;uint32_t discoveryAt=0;
-uint32_t lastContact=0,lastProbe=0;uint8_t probeChannel=1;
-int32_t timeOffset=0;uint32_t helloAt=0;
-Message pending;bool hasPending=false;uint32_t pendingAt=0;
+
 Debounce inputDebounce;
 ProfileButton profileButton;
 PulseHold vgaHold;
-ResetGesture resetGesture;
+
 SvsTest serialTest;
 RemoteUpdate::ImageGuard centralImageGuard;bool centralUploadStarted=false,centralUploadValid=false;
 Selection selected;
@@ -127,11 +120,11 @@ void loadConfig(){
 void persistConfig(){if(!fsReady){record("Falha: memória de arquivos indisponível");return;}File f=LittleFS.open("/config.new","w");if(!f)return;size_t expected=measureJson(config),written=serializeJson(config,f);f.flush();f.close();if(written==expected&&LittleFS.rename("/config.new","/config.json")){savePending=false;lastConfigSave=millis();}else record("Falha ao salvar configuração");}
 void clearFactory(){
  savePending=false;
- if(CENTRAL){for(int id=2;id<=9;id++)if(!macEmpty(peerMac[id-1])){Message m;m.type=RESET_READER;sendMessage(peerMac[id-1],m);}LittleFS.remove("/config.json");LittleFS.remove("/config.new");}
+ {for(int id=2;id<=9;id++)if(!macEmpty(peerMac[id-1])){Message m;m.type=RESET_READER;sendMessage(peerMac[id-1],m);}LittleFS.remove("/config.json");LittleFS.remove("/config.new");}
  prefs.clear();record("Configuração de fábrica restaurada");rebootPending=true;rebootAt=millis()+700;
 }
 void handleInbox(){if(!rxQueue)return;Inbox item;while(xQueueReceive(rxQueue,&item,0)==pdTRUE){auto&m=item.message;uint32_t now=millis();
- if(CENTRAL){
+
   if(m.type==HELLO){if(m.assigned!=RemoteUpdate::Capability||m.channel!=4)continue;rememberReader(item.mac,m.channel);int id=0;for(int i=1;i<9;i++)if(!memcmp(peerMac[i],item.mac,6))id=i+1;
    if(!id&&int32_t(enrollmentUntil-now)>0&&enrollmentTarget>=2&&moduleConfig(enrollmentTarget)&&macEmpty(peerMac[enrollmentTarget-1]))id=enrollmentTarget;
 
@@ -149,42 +142,22 @@ void handleInbox(){if(!rxQueue)return;Inbox item;while(xQueueReceive(rxQueue,&it
    Message ack;ack.type=ACK;ack.seq=m.seq;ack.boot=m.boot;ack.time=now;sendMessage(item.mac,ack);
    if(accepted&&(oldMask!=m.mask||oldSession!=m.boot||!wasOnline)){decisionAt=now;record(String(modelName(m.model))+" · estado atualizado");}
   }
- }else{
-  if(m.type==OFFER&&m.assigned>=2&&m.assigned<=9&&m.model>=1&&m.model<=5&&(!centralKnown||!memcmp(centralMac,item.mac,6))){
-   if(!centralKnown){if(!candidateFound){memcpy(candidateMac,item.mac,6);candidateFound=true;discoveryAt=now;}else if(memcmp(candidateMac,item.mac,6))ambiguousCentral=true;continue;}
-   memcpy(centralMac,item.mac,6);bool first=!centralKnown;centralKnown=true;linked=true;lastContact=now;
-   readerId=m.assigned;readerModel=m.model;timeOffset=int32_t(m.time+uint32_t(now-m.seq)/2-now);synced=true;
-   if(first){prefs.putBytes("central",centralMac,6);}prefs.putUChar("id",readerId);prefs.putUChar("model",readerModel);
-  }else if(centralKnown&&!memcmp(item.mac,centralMac,6)){
-   if(m.type==ACK&&m.boot==bootId){lastContact=now;linked=true;if(hasPending&&m.seq==pending.seq)hasPending=false;}
-   if(m.type==RESET_READER)clearFactory();
-  }
- }
 }}
 #include "CentralRemoteUpdate.h"
-void readerSend(bool event){Message m;m.type=event?EVENT:STATE;m.id=readerId;m.model=readerModel;m.boot=bootId;m.seq=++sequence;m.time=millis()+timeOffset;m.mask=localMask;pending=m;hasPending=true;pendingAt=millis();sendMessage(centralMac,m);}
-void serviceReader(){uint32_t now=millis();
- if(!centralKnown&&candidateFound&&elapsed(now,discoveryAt,5000)&&!ambiguousCentral){memcpy(centralMac,candidateMac,6);centralKnown=true;prefs.putBytes("central",centralMac,6);record("Central identificada; sincronizando");}
 
- if(linked&&elapsed(now,lastContact,OFFLINE_MS)){linked=false;synced=false;hasPending=false;}
- if(!linked&&elapsed(now,lastProbe,350)){lastProbe=now;esp_wifi_set_channel(probeChannel,WIFI_SECOND_CHAN_NONE);if(++probeChannel>13)probeChannel=1;uint8_t broadcast[6]={255,255,255,255,255,255};Message m;m.type=HELLO;m.id=readerId;m.model=readerModel;m.time=now;helloAt=now;sendMessage(centralKnown?centralMac:broadcast,m);}
- if(linked&&synced&&elapsed(now,helloAt,30000)){helloAt=now;Message h;h.type=HELLO;h.id=readerId;h.model=readerModel;h.time=now;sendMessage(centralMac,h);}
- if(linked&&synced){if(hasPending&&elapsed(now,pendingAt,200)){pendingAt=now;sendMessage(centralMac,pending);}if(!hasPending&&elapsed(now,lastHeartbeat,1000)){lastHeartbeat=now;readerSend(false);}}
-}
 uint16_t rawScartLevels(){uint16_t raw=0;uint8_t count=modelPorts(modelNumber(moduleConfig(1)["model"]|"NONE"));for(int i=0;i<count;i++)if(digitalRead(SCART_PINS[i])==HIGH)raw|=1U<<i;return raw;}
 uint16_t readInput(){auto m=moduleConfig(1);uint8_t model=modelNumber(m["model"]|"NONE");uint16_t mask=hardwareInputs.read(model,m["activeHigh"]|true,m["thresholdMv"]|1650);if((config["vgaEnabled"]|false)&&vgaHold.sample(digitalRead(VGA_PIN)==HIGH,millis()))mask|=1U<<modelPorts(model);return mask;}
 
 void sampleInputs(){if(inputDebounce.sample(readInput(),millis())){bool first=!engine.modules[0].initialized;localMask=inputDebounce.stable;
- if(CENTRAL){engine.update(0,bootId,++sequence,localMask,millis(),millis(),!first);decisionAt=millis();lastActivity=millis();}
- else if(linked)readerSend(true);
+ engine.update(0,bootId,++sequence,localMask,millis(),millis(),!first);decisionAt=millis();lastActivity=millis();
 }}
-void serviceButton(){if(!CENTRAL)return;
+void serviceButton(){
  bool enabled=config["button"]|false;
- if(profileButton.sample(digitalRead(BUTTON_PIN)==LOW,enabled,millis())){
+ if(profileButton.sample(digitalRead(BUTTON_PIN)==LOW,enabled,millis(),pulse)){
   engine.mode=alternateMode(engine.mode);config["mode"]=engine.mode;scheduleSave();queuedProfile=0;decisionAt=millis();lastActivity=millis();record("Perfil alternado pelo botao");
-  if(resetGesture.change(millis()))clearFactory();if(resetGesture.armed)record("Reset armado: alterne o botão mais duas vezes em 10 s para confirmar");
+
  }
- if(!enabled||(resetGesture.armed&&elapsed(millis(),resetGesture.armedAt,10000)))resetGesture.clear();
+
 }
 void serviceSelection(){uint32_t now=millis();engine.tick(now);
  for(int i=1;i<9;i++)if(engine.modules[i].online&&elapsed(now,engine.modules[i].lastSeen,OFFLINE_MS)){engine.modules[i].online=false;record("Leitor "+String(i+1)+" desconectado");decisionAt=now;}
@@ -211,10 +184,10 @@ void serviceSelection(){uint32_t now=millis();engine.tick(now);
  }
  if(KEEPALIVE_MS&&!txPhase&&!queuedProfile&&lastSentProfile==profile&&elapsed(now,txAt,KEEPALIVE_MS)){sendCurrent(profile);txAt=now;}
 }
-void accessPoint(bool enabled){if(enabled==apOn)return;if(enabled){WiFi.mode(WIFI_AP_STA);WiFi.softAPConfig(IPAddress(192,168,4,1),IPAddress(192,168,4,1),IPAddress(255,255,255,0));apOn=WiFi.softAP("Automacao-Setup","Setup1234",6);}else{WiFi.softAPdisconnect(true);WiFi.mode(WIFI_STA);apOn=false;}record(enabled?"Wi-Fi de configuração disponível":"Wi-Fi próprio desativado");}
+void accessPoint(bool enabled){if(enabled==apOn)return;if(enabled){WiFi.mode(WIFI_AP_STA);WiFi.softAPConfig(IPAddress(192,168,4,1),IPAddress(192,168,4,1),IPAddress(255,255,255,0));apOn=WiFi.softAP(apName.c_str(),apPassword.c_str(),6);}else{WiFi.softAPdisconnect(true);WiFi.mode(WIFI_STA);apOn=false;}record(enabled?"Wi-Fi de configuração disponível":"Wi-Fi próprio desativado");}
 void serviceNetwork(){bool connected=WiFi.status()==WL_CONNECTED;bool scanning=WiFi.scanComplete()==WIFI_SCAN_RUNNING;
  bool want=wifiPolicy.wantsAp(millis(),homeSsid.length(),connected);if(!scanning)accessPoint(want);
- if(connected&&!mdnsReady){mdnsReady=MDNS.begin("automacao-setup");if(mdnsReady)MDNS.addService("http","tcp",80);}
+ if(connected&&!mdnsReady){mdnsReady=MDNS.begin(hostName.c_str());if(mdnsReady)MDNS.addService("http","tcp",80);}
  if(!connected&&homeSsid.length()&&!scanning&&elapsed(millis(),lastNetworkTry,30000)){lastNetworkTry=millis();WiFi.begin(homeSsid.c_str(),homePassword.c_str());}
 }
 String asciiText(const char*s){String normalized(s);const char*from[]={"á","à","â","ã","ä","Á","À","Â","Ã","Ä","é","ê","É","Ê","í","Í","ó","ô","õ","Ó","Ô","Õ","ú","ü","Ú","Ü","ç","Ç"};const char*to[]={"a","a","a","a","a","A","A","A","A","A","e","e","E","E","i","I","o","o","o","O","O","O","u","u","U","U","c","C"};for(size_t j=0;j<sizeof(from)/sizeof(from[0]);j++)normalized.replace(from[j],to[j]);s=normalized.c_str();String out;for(size_t i=0;s[i];i++){uint8_t c=s[i];if(c<128)out+=char(c);else if((c&0xc0)!=0x80)out+='?';}return out;}
@@ -222,11 +195,11 @@ void oledText(int y,const String&s){screen.setCursor(0,y);screen.print(s.substri
 void serviceOled(){
 #if MODULE_ROLE==0
  if(!oledReady||!elapsed(millis(),lastFrame,150))return;lastFrame=millis();bool enabled=config["oled"]|true;
- int sleep=config["sleep"]|0;bool off=!resetGesture.armed&&(!enabled||(sleep&&elapsed(millis(),lastActivity,uint32_t(sleep)*1000)));
+ int sleep=config["sleep"]|0;bool off=(!enabled||(sleep&&elapsed(millis(),lastActivity,uint32_t(sleep)*1000)));
  screen.ssd1306_command(off?SSD1306_DISPLAYOFF:SSD1306_DISPLAYON);if(off)return;
  screen.ssd1306_command(SSD1306_SETCONTRAST);screen.ssd1306_command(uint8_t(config["brightness"]|180));screen.clearDisplay();screen.setTextColor(SSD1306_WHITE);screen.setTextSize(1);
- if(resetGesture.armed){oledText(5,"RESET DE FABRICA");oledText(22,"Alterne +2 vezes");oledText(38,"10s para confirmar");}
- else if(millis()-bootAt<2000){oledText(8,"AUTOMACAO SETUP");oledText(25,asciiText(config["automationName"]|"Thales Câmara"));screen.drawRect(0,48,128,7,WHITE);screen.fillRect(2,50,(millis()-bootAt)*124/2000,3,WHITE);}
+
+ if(millis()-bootAt<2000){oledText(8,"AUTOMACAO SETUP");oledText(25,asciiText(config["automationName"]|"Thales Câmara"));screen.drawRect(0,48,128,7,WHITE);screen.fillRect(2,50,(millis()-bootAt)*124/2000,3,WHITE);}
  else if(selected.module>=0){auto p=portConfig(selected.module+1,selected.port);const char*console=p["console"]|"";bool drawn=false;
   for(const auto&logo:LOGO_BITMAPS)if(logo.data&&!strcmp(logo.name,console)){screen.drawBitmap(0,0,logo.data,128,24,WHITE);drawn=true;break;}
   if(!drawn){screen.drawRect(50,3,28,16,WHITE);screen.drawFastHLine(55,11,8,WHITE);screen.drawFastVLine(59,7,8,WHITE);screen.drawCircle(71,10,2,WHITE);}
@@ -237,17 +210,20 @@ void serviceOled(){
 }
 void jsonReply(JsonDocument&doc,int status=200){String out;serializeJson(doc,out);web.send(status,"application/json; charset=utf-8",out);}
 void errorReply(const char*message,int code=400){JsonDocument d;d["error"]=message;jsonReply(d,code);}
-bool authorized(){if(web.header("X-Setup-Token")!=adminToken){errorReply("Sessão inválida. Atualize a página.",403);return false;}String origin=web.header("Origin");if(origin.length()&&origin!=String("http://")+web.hostHeader()){errorReply("Origem inválida",403);return false;}return true;}
-void runtimeReply(){JsonDocument d;d["firmwareBuild"]="generic-alpha5-central";d["automationName"]=config["automationName"];d["preview"]=false;d["serialTestActive"]=serialTest.active;d["serialTestProfile"]=serialTest.profile;d["serialTestPhase"]=serialTest.phase;d["radioReady"]=radioReady;d["rawScartHigh"]=rawScartLevels();d["rawVgaHigh"]=digitalRead(VGA_PIN)==HIGH;d["scartActiveHighMask"]=(moduleConfig(1)["activeHigh"]|true)?((1U<<modelPorts(modelNumber(moduleConfig(1)["model"]|"NONE")))-1):0;d["filesystemReady"]=fsReady;d["mode"]=engine.mode;d["button"]=config["button"]|false;d["paused"]=engine.paused;d["selectedId"]=selected.module<0?0:selected.module+1;d["selectedPort"]=selected.port;d["lastSent"]=lastSentProfile;d["heap"]=ESP.getFreeHeap();d["uptime"]=millis();d["ap"]=apOn;d["connected"]=WiFi.status()==WL_CONNECTED;d["ip"]=WiFi.localIP().toString();d["ssid"]=homeSsid;d["resetArmed"]=resetGesture.armed;
+bool authorized();
+#include "Access.h"
+bool authorized(){if(!adminToken.length()||web.header("X-Setup-Token")!=adminToken){errorReply("Sessão inválida. Atualize a página.",403);return false;}String origin=web.header("Origin");if(origin.length()&&origin!=String("http://")+web.hostHeader()){errorReply("Origem inválida",403);return false;}return true;}
+void runtimeReply(){JsonDocument d;d["firmwareBuild"]="generic-alpha6-central";d["automationName"]=config["automationName"];d["preview"]=false;d["serialTestActive"]=serialTest.active;d["serialTestProfile"]=serialTest.profile;d["serialTestPhase"]=serialTest.phase;d["radioReady"]=radioReady;d["rawScartHigh"]=rawScartLevels();d["rawVgaHigh"]=digitalRead(VGA_PIN)==HIGH;d["scartActiveHighMask"]=(moduleConfig(1)["activeHigh"]|true)?((1U<<modelPorts(modelNumber(moduleConfig(1)["model"]|"NONE")))-1):0;d["filesystemReady"]=fsReady;d["mode"]=engine.mode;d["button"]=config["button"]|false;d["paused"]=engine.paused;d["selectedId"]=selected.module<0?0:selected.module+1;d["selectedPort"]=selected.port;d["lastSent"]=lastSentProfile;d["heap"]=ESP.getFreeHeap();d["uptime"]=millis();d["ap"]=apOn;d["connected"]=WiFi.status()==WL_CONNECTED;d["ip"]=WiFi.localIP().toString();d["ssid"]=homeSsid;d["apName"]=apName;d["hostname"]=hostName;d["pulse"]=pulse;
  auto receipt=d["profileTx"].to<JsonObject>();
  receipt["sent"]=!serialTest.active&&!engine.paused&&confirmedPreset&&txSelection==selected&&txMode==engine.mode&&confirmedPreset==engine.profile(selected);
  receipt["module"]=txSelection.module+1;receipt["port"]=txSelection.port;receipt["mode"]=txMode;
  receipt["preset"]=confirmedPreset;receipt["seq"]=txSequence;receipt["boot"]=bootId;
- auto ms=d["modules"].to<JsonArray>();for(int i=0;i<9;i++)if(engine.modules[i].configured){auto m=ms.add<JsonObject>();m["id"]=i+1;m["online"]=engine.modules[i].online;m["mask"]=engine.modules[i].mask;m["paired"]=i==0||!macEmpty(peerMac[i]);m["supportsOta"]=i>0&&readerOtaCapable[i];m["firmwareRole"]=readerFirmwareRole[i];m["bootId"]=engine.modules[i].session;}
+ auto ms=d["modules"].to<JsonArray>();for(int i=0;i<9;i++)if(engine.modules[i].configured){auto m=ms.add<JsonObject>();m["id"]=i+1;m["online"]=engine.modules[i].online;m["mask"]=engine.modules[i].mask;m["paired"]=i==0||!macEmpty(peerMac[i]);m["supportsOta"]=i>0&&RemoteUpdate::acceptsReader(readerOtaCapable[i],readerFirmwareRole[i]);m["firmwareRole"]=readerFirmwareRole[i];m["bootId"]=engine.modules[i].session;}
  auto ds=d["discovered"].to<JsonArray>();for(auto&r:discovered){if(!r.seen||elapsed(millis(),r.seen,30000))continue;bool paired=false;for(int i=1;i<9;i++)if(!memcmp(peerMac[i],r.mac,6))paired=true;if(!paired){auto x=ds.add<JsonObject>();x["mac"]=macText(r.mac);x["role"]=r.role;x["board"]="ESP32";}}
  auto es=d["events"].to<JsonArray>();for(int i=0;i<eventCount;i++)es.add(recent[i]);jsonReply(d);}
 void setupWeb(){const char*headers[]={"X-Setup-Token","Origin","Accept-Encoding"};web.collectHeaders(headers,3);
- web.on("/api/config",HTTP_GET,[]{JsonDocument d;d["config"]=config;d["token"]=adminToken;jsonReply(d);});
+ registerAccess();
+ web.on("/api/config",HTTP_GET,[]{JsonDocument d;d["config"]=config;jsonReply(d);});
  web.on("/api/config",HTTP_POST,[]{if(!authorized())return;if(web.arg("plain").length()>60000){errorReply("Backup muito grande",413);return;}JsonDocument next;if(deserializeJson(next,web.arg("plain"))){errorReply("JSON inválido");return;}if(auto err=validateConfig(next)){errorReply(err);return;}
  uint16_t changedReaders=0;for(JsonObject m:next["modules"].as<JsonArray>()){int id=m["id"]|0;if(id<2)continue;auto old=moduleConfig(id);if(!old||strcmp(old["model"]|"",m["model"]|"")||(old["activeHigh"]|true)!=(m["activeHigh"]|true)||(old["thresholdMv"]|1650)!=(m["thresholdMv"]|1650))changedReaders|=1U<<(id-1);}
  config.set(next);applyConfig();scheduleSave();persistConfig();if(savePending){errorReply("Não foi possível salvar",507);return;}
@@ -291,15 +267,12 @@ void setupWeb(){const char*headers[]={"X-Setup-Token","Origin","Accept-Encoding"
   if(!(uri=="/index.html"||uri=="/app.js"||uri=="/device.js"||uri=="/logos.js"||uri=="/style.css"||uri.startsWith("/assets/"))){errorReply("Não encontrado",404);return;}
   File f=LittleFS.open(uri+".gz","r");if(!f){web.send(503,"text/plain","Recursos Web ausentes. Grave a imagem LittleFS correspondente.");return;}web.sendHeader("Cache-Control","no-store");web.sendHeader("X-Content-Type-Options","nosniff");web.streamFile(f,mime);f.close();});web.begin();}
 void firmwareSetup(){
- Serial.begin(115200);Serial.println("Automacao Setup central generic-alpha5-central");bootAt=lastActivity=millis();bootId=esp_random();adminToken=String(esp_random(),HEX)+String(esp_random(),HEX);prefs.begin("arpgen1",false);WiFi.persistent(false);WiFi.mode(WIFI_STA);WiFi.setSleep(false);
+ Serial.begin(115200);Serial.println("Automacao Setup central generic-alpha6-central");bootAt=lastActivity=millis();bootId=esp_random();prefs.begin("arpgen1",false);WiFi.persistent(false);WiFi.mode(WIFI_STA);WiFi.setSleep(false); initAccess();
  rxQueue=xQueueCreate(20,sizeof(Inbox));remoteAckQueue=xQueueCreate(4,sizeof(RemoteUpdate::Packet));radioReady=rxQueue&&remoteAckQueue&&esp_now_init()==ESP_OK;if(radioReady)esp_now_register_recv_cb(receive);
- if(CENTRAL){fsReady=LittleFS.begin(true);loadConfig();Wire.begin(21,22);oledReady=screen.begin(SSD1306_SWITCHCAPVCC,0x3c,false,false);Serial2.begin(9600,SERIAL_8N1,-1,Hardware::TxPin);pinMode(BUTTON_PIN,INPUT_PULLUP);Hardware::begin();
-  homeSsid=prefs.getString("ssid","");homePassword=prefs.getString("password","");WiFi.setHostname("automacao-setup");if(homeSsid.length())WiFi.begin(homeSsid.c_str(),homePassword.c_str());else accessPoint(true);setupWeb();record("Central iniciada");
- }else{
-  readerId=prefs.getUChar("id",readerId);readerModel=prefs.getUChar("model",readerModel);prefs.getBytes("central",centralMac,6);centralKnown=!macEmpty(centralMac);for(auto pin:SCART_PINS)pinMode(pin,INPUT_PULLUP);for(auto pin:GCOMP_PINS){pinMode(pin,INPUT);analogSetPinAttenuation(pin,ADC_11db);}esp_wifi_set_channel(6,WIFI_SECOND_CHAN_NONE);record("Leitor iniciado");
- }
-}
-void firmwareLoop(){handleInbox();sampleInputs();if(CENTRAL){web.handleClient();serviceNetwork();serviceButton();serviceSelection();serviceOled();if(savePending&&elapsed(millis(),saveAt,500))persistConfig();}else serviceReader();if(rebootPending&&int32_t(millis()-rebootAt)>=0)ESP.restart();delay(1);}
+ fsReady=LittleFS.begin(true);loadConfig();Wire.begin(21,22);oledReady=screen.begin(SSD1306_SWITCHCAPVCC,0x3c,false,false);Serial2.begin(9600,SERIAL_8N1,-1,Hardware::TxPin);pinMode(BUTTON_PIN,INPUT_PULLUP);Hardware::begin();
+  homeSsid=prefs.getString("ssid","");homePassword=prefs.getString("password","");WiFi.setHostname(hostName.c_str());if(homeSsid.length())WiFi.begin(homeSsid.c_str(),homePassword.c_str());else accessPoint(true);setupWeb();record("Central iniciada");
 
+}
+void firmwareLoop(){handleInbox();sampleInputs();web.handleClient();serviceNetwork();serviceButton();serviceSelection();serviceOled();if(savePending&&elapsed(millis(),saveAt,500))persistConfig();if(rebootPending&&int32_t(millis()-rebootAt)>=0)ESP.restart();delay(1);}
 
 #endif

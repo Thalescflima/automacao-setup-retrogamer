@@ -48,9 +48,9 @@ struct Debounce {uint16_t stable=0,candidate=0;uint32_t since=0;bool ready=false
 inline uint8_t alternateMode(uint8_t mode){return mode==1?2:1;}
 struct ProfileButton {
  Debounce debounce;bool initialized=false,enabled=false;
- bool sample(bool pressed,bool active,uint32_t now){
+ bool sample(bool pressed,bool active,uint32_t now,bool pulse=false){
   if(!initialized||active!=enabled){initialized=true;enabled=active;debounce.stable=debounce.candidate=pressed?1:0;debounce.since=now;debounce.ready=true;return false;}
-  return debounce.sample(pressed?1:0,now,50)&&enabled;
+  return debounce.sample(pressed?1:0,now,50)&&enabled&&(!pulse||pressed);
  }
 };
 // VGA: ativo enquanto houve nível alto nos últimos `hold` ms. Aceita nível de presença ou pulsos de sync,
@@ -70,7 +70,4 @@ struct SvsTest {
  }
 };
 struct WifiPolicy {uint32_t lost=0;bool wasOnline=false;bool wantsAp(uint32_t now,bool configured,bool online){if(online){wasOnline=true;lost=now;return false;}if(wasOnline){lost=now;wasOnline=false;}return !configured||elapsed(now,lost,20000);}};
-// Autotravante: oito alternâncias em oito segundos armam a restauração.
-// O gesto só arma a confirmação; exige outro ciclo de 2 alternâncias em 10 s.
-struct ResetGesture {uint32_t started=0,armedAt=0;uint8_t changes=0,confirmChanges=0;bool armed=false;bool change(uint32_t now){if(armed){if(elapsed(now,armedAt,10000)){clear();return false;}return ++confirmChanges>=2;}if(!changes||elapsed(now,started,8000)){started=now;changes=0;}if(++changes>=8){armed=true;armedAt=now;}return false;}void clear(){changes=confirmChanges=0;armed=false;}};
 }

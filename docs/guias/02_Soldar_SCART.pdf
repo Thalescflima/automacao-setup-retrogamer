@@ -1,107 +1,317 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R
+/Producer (pypdf)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 11 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 4 0 obj
 <<
-/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+/Annots [ 5 0 R ]
+/Contents 6 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf)
->> /Border [ 0 0 0 ] /Rect [ 40 162 550 177 ] /Subtype /Link /Type /Annot
+/S /URI
+/Type /Action
+/URI (https\072\057\057www\056espressif\056com\057sites\057default\057files\057documentation\057esp32\137datasheet\137en\056pdf)
+>>
+/Border [ 0 0 0 ]
+/Rect [ 40 162 550 177 ]
+/Subtype /Link
+/Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/Annots [ 5 0 R ] /Contents 11 0 R /MediaBox [ 0 0 595 842 ] /Parent 10 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/Length 4450
 >>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.062745 .203922 .266667 rg
+n 0 738 595 104 re f*
+1 1 1 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 809 Tm (AUTOMA\307\303O SETUP   /   ESP32-WROOM-32   /   0.1.0-alpha.6) Tj T* ET
+BT /F2 24 Tf 28.8 TL ET
+BT 1 0 0 1 40 769 Tm (SCART \177 identificar e soldar) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 705 Tm (Para switches com uma linha l\363gica de sele\347\343o por entrada. Se a sua revis\343o fornece tr\352s bits) Tj T* ET
+BT 1 0 0 1 42 689 Tm (codificados, siga o guia GComp/GSCART.) Tj T* ET
+.003922 .427451 .403922 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 665 Tm (1   Identifique o indicador de cada entrada) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 643 Tm (Consulte a placa ou o esquema do switch. Procure a sa\355da l\363gica que muda com a sele\347\343o: pad de) Tj T* ET
+BT 1 0 0 1 42 627 Tm (status, sa\355da de controle ou linha do indicador. Com o ESP desconectado, me\347a tens\343o cont\355nua em) Tj T* ET
+BT 1 0 0 1 42 611 Tm (rela\347\343o ao GND do switch. Selecione cada porta e registre os n\355veis selecionado e livre. Um LED pode) Tj T* ET
+BT 1 0 0 1 42 595 Tm (ter positivo fixo, acionamento pelo negativo ou sinal pulsado. Use oscilosc\363pio se a leitura variar ou) Tj T* ET
+BT 1 0 0 1 42 579 Tm (parecer uma m\351dia. Os pinos de v\355deo e sincronismo do conector SCART n\343o s\343o pontos gen\351ricos de) Tj T* ET
+BT 1 0 0 1 42 563 Tm (presen\347a.) Tj T* ET
+.003922 .427451 .403922 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 539 Tm (2   Prepare um divisor por linha quando necess\341rio) Tj T* ET
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 49 517 Tm (Status do switch ---- R1 ----+---- GPIO da entrada) Tj T* ET
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 49 499 Tm (                             |) Tj T* ET
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 49 481 Tm (                             R2) Tj T* ET
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 49 463 Tm (                             |) Tj T* ET
+BT /F3 10 Tf 12 TL ET
+BT 1 0 0 1 49 445 Tm (GND do switch ---------------+---- GND do ESP32) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 427 Tm (R1 fica em s\351rie entre a sa\355da e o GPIO. R2 liga a jun\347\343o ao terra. S\363 o GND \351 compartilhado entre os) Tj T* ET
+BT 1 0 0 1 42 411 Tm (divisores. Tens\343o no GPIO = tens\343o da linha \327 R2 / \(R1 + R2\).) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 387 Tm (Exemplo para a linha medida em 4,2 V: R1 = 10 kOhm e R2 = 18 kOhm produzem cerca de 2,70 V.) Tj T* ET
+BT 1 0 0 1 42 371 Tm (Para uma linha de 5 V nominal \(at\351 5,25 V\), R1 = 10 kOhm e R2 = 15 kOhm produzem 3,00 V a 5 V e) Tj T* ET
+BT 1 0 0 1 42 355 Tm (3,15 V a 5,25 V. Use resistores de 1% e confira a tens\343o real na jun\347\343o antes de ligar o GPIO.) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 331 Tm (Uma sa\355da l\363gica confirmada em 0/3,3 V geralmente permite liga\347\343o direta. O divisor de 10/18 reduziria) Tj T* ET
+BT 1 0 0 1 42 315 Tm (3,3 V a 2,12 V. Com alimenta\347\343o de 3,3 V, o alto garantido come\347a em 2,475 V e o baixo vai at\351 0,825) Tj T* ET
+BT 1 0 0 1 42 299 Tm (V. Mantenha o sinal dentro de 0 a 3,3 V e com margem nos dois estados. O divisor reduz tens\343o; n\343o) Tj T* ET
+BT 1 0 0 1 42 283 Tm (isola circuitos nem elimina retorno com uma placa desligada.) Tj T* ET
+.003922 .427451 .403922 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 259 Tm (3   Solde com a alimenta\347\343o desligada) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 237 Tm (Retire as fontes e o USB antes de soldar. Ligue o GND comum e cada jun\347\343o ao GPIO indicado na) Tj T* ET
+BT 1 0 0 1 42 221 Tm (p\341gina seguinte. Isole as emendas. Nas primeiras medi\347\365es, mantenha o GPIO separado at\351 confirmar) Tj T* ET
+BT 1 0 0 1 42 205 Tm (os n\355veis m\341ximo e m\355nimo. Alimente a DevKit por uma \372nica fonte compat\355vel. Nunca aplique 5 V ao) Tj T* ET
+BT 1 0 0 1 42 189 Tm (3V3 ou aos GPIOs.) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 165 Tm (Refer\352ncia el\351trica: Espressif, ESP32 Series Datasheet, DC Characteristics \(abrir\).) Tj T* ET
+BT /F1 9 Tf 10.8 TL ET
+.278431 .384314 .45098 rg
+BT 1 0 0 1 42 24 Tm (Guia da edi\347\343o gen\351rica   \177   Valida\347\343o de software por simula\347\343o) Tj T* ET
+BT 1 0 0 1 545.996 24 Tm (1) Tj T* ET
+ 
+
+endstream
 endobj
 7 0 obj
 <<
-/Contents 12 0 R /MediaBox [ 0 0 595 842 ] /Parent 10 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/F1 8 0 R
+/F2 9 0 R
+/F3 10 0 R
 >>
 endobj
 8 0 obj
 <<
-/PageMode /UseNone /Pages 10 0 R /Type /Catalog
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 9 0 obj
 <<
-/Author (anonymous) /CreationDate (D:20261207130229-03'00') /Creator (anonymous) /Keywords () /ModDate (D:20261207130229-03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (02 Soldar SCART) /Trapped /False
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 10 0 obj
 <<
-/Count 2 /Kids [ 6 0 R 7 0 R ] /Type /Pages
+/BaseFont /Courier-Bold
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 11 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2062
+/Contents 12 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font 7 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
-stream
-Gatm;gMYb*&:Ml+bf^($3/StR^3%bX1eE=/gEq`Im#,4QM0@P%Xeb"nMuEE66cuYSf\J,e)nsCj3+pO\S/Fd1iYf<$X<`*NUU0\,75<%&'I?%3Z]B2c3sic44A&KYi_W>.(nX/X7V%f4'lG%K0r:(uU+dacB^t?jHf0aqf/n_)a11";^IGp$,c#E>Tijr?cL5C)T?cUD*8r2]BR2PJ^EoU1]WS-@,!PtsmcNZ\WJLEn_]T<';ctr<1(Z*Qp6B6nqX)Vc`tTn;1`cn^]k0c%Dg$GHIQ+$I1`DM%<RpAgcD2UP[OuT7[e:0I8J4JPD&OBG>CK&e:D)sb1o=-;3g7&$8@%,qRlr5o=^=p,8h+rUM"eFsMBsBA%LB(2F-2!77+B`9J5s!Hjt`U/,4*]K0YYud03H`$;OO91bXEFSqP%3+bKCZgiRn%"e[]`]YO-kA?:q53fkF%0(NnE$>s!Le*?'7u'D=W,VnZQe&0l<;%E#m'_t)1'&0ZcMHHO!F$?gQW4!]QO`tu;[pR"ep-Gl1cW%6U;/b@U/&qnjW+=IUGLdk_F&IRaQe6-E(h\*l)q0%u>GhM%'%\qg=fGeR9%Ta.\+<ENk[Zt^MoWS"%pM79F(Q)YseB#*)$4,#[>SIAX>:`fXMa%DF3r>(D<V:(B47U$"Z:1%6_(]d-@oOU18LJ;brd;7N`tU.<)?tVCOHhEk734(hD*_*;WFBp!V6/d1(BYT,'RF=i5kcRQ]Xl%P5G<f8L!d9M@%l,Q?6R/X%sTMYL*]_"25,nr.^bN/Io'^!,n"J!_SRQl=U(,T!cK'b7`,fJAYF5#TaY#NBU!l"*C_gTL!iMEi\IZ;9/mdM)Kg:7WR2H.7`\U_HAXihN6Ke:[Um_=q=l)9^"QGW>J%%RG[bBdR't*"bjBQjcd:inA!H(Z&F?0XB.CR//@2fTZ.nc9EXeS=NDh!mO5E!$jii1N/@tuIolCud5L]T<V3*E]W@NKnQI.-&F;ML6fC%Ypp;7@,<J:B^.%,=Xk\#s+IWa+Zo\Z.p`P9!"+5c*F9metge?WS.ld6C5Qai?.9\iEhYsVL$ha!(/!'&r&$gNbfE];p4#N--WL9;fdCKKoe&u<?_-fhic02oM*.l!3qe]":^S]Zl=_0S_"h<P_Zfmm[1g0&\<oQEl'o6%7.$b-=eB/F8)?K:q\AT1>g`7T-Sog=uRPciue@;W_X\]u4VaWRI92dA"S3=Yu!Gq?cSOPt6H0,mjQh;;<B$1l&'4;`eE&00b"N2"S(Z5HJXB1`[WVK>ElIj&%:H9-lPqu#P`5E,4P$o&#r*PV#TLW'bVi'<)aPksLeN#-ZU$8%$#`i,WhaE>a]FrYAYAJB)ach"&LrGA'0At<d/NLfS:h3WHn#EQ6V5(_a](^N+2<(7YYg([_[.<XqWDK+dmW0[>+P9@3ti>I^q"_opKfjQe624MIF)%Ri+%t9h+Kk@sOVA-Rp"0a!X1g:Lpg9g0YlS/Loj$>G@;8g%!&hP"r<E#M*iF!Y'#6DfW/-Ed;NX."7h=kl[%#mUd!ih$WgmD)6Z\2W9F__C'b4=b+[n1RECi\J.^?$C?1A7H#Rg[/(S#k)oPUkB`?j;Fk-ZZ>hT*BI'2.HFA#j'*D_K"jt&^^A'%O.pF0D@o7[suWWNCC&$WmrZE(2""V0HB-Ml+9[cpet'U+8+'An>sKWg2Z5dq=(q04#pTmYpdf5+c1XG1d"qm3<3+=?in4HIBYgO"-s!-\O>XGj.\7N#M!a`1jZ4?<+3!`2p(1J>97S4I\3J&@PikfoOkY(l*b,95BP!\?g1$rHk5Gr#DjDRV-<hk>;nBYb07gQY.4<KS\A%1I_,YFF;=e<:#V+":@A[*Ct,*7`.R!Y<rs5NAris#;1DQW;[_[sPuWR&TdlG:(6bbG6W]QY;6(K85;M/EJ<"O3;RY";.b,$mnq&J8_0:Wo%DgV`jgO]uBX?GGHV>(X.=A.S+<HLULhS",,=+&\iFL_*YoTRWO#VN3AQ<$6!%6W8\<a'AGM4Ej5W.Z8JnOC<qjf*@NgS@.[riJ?+,VmHK?7Z6[N9:fU6C'-?(n&J~>endstream
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
 endobj
 12 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1732
+/Length 4375
 >>
 stream
-Gatm;gN)%,&:N/3lslMV&E:Qb*hC7>FP>@g>B0Pu(Kc?,A9^s;8aZ<=HN9-_'DYOP,)l_3JDGk6ZfG7a$,/P"05I9m$[Vi@',S#X&Q_ZRiX\(VbZL$b>c#A,,3M:#bj``rh9Hoic"03*4=-RIEe[V5B!?h>D@[MH?r?RiE0^1#<C0,0VaX=p*.;+_I6"m)8WKE*UW_]:f5i-^O5KKh\J4N3]Jr"MnkP)A@_t)thW\d'Vj[IJ(>ifqVDnPSZQPsS;c0dY;7Cfdh-POm\ld<:cZ?,Z>#X*DD^0lcR4HR@nbtm<7N:DsK9AC+76u3^#%(H?gB8%P`a@DBZu#&NgR)S_]!nIi1n*"LBj04oPG,1H+6**U[f<dpNk<'8#'W[6T?Q_I]:mZ79PA:4[ei5m,QCmYpKG&^`bDMk>$AQ3S(YU<a0o,R<u^Eu]ghuX%\14TH=_`$D@9"#?>;smVAc]!H<ZXQTW,<S]'\jl<61SmmF*b0).4T2c7BEmDJcC8i*hZM>G]Hs&"Mfc8f&k]B#`;YA0InC.<*QS<AUHS;Zb)7Vb6ak.807pM^NRBHfgAE2%R$5PfgLF^GJT)neV26$srj/Kd.X5q,=GRLS`r4(,6auhFeTE#3Yl[*nGjg3P1bd%fDh%as<%q;re)qWJ$$DYbT[dn`eG^'S!9gGRAgB&$(ae%u]K4Pqkj04Y.?]Pm2[Ag<:p3n:fhXIu]DOfp(Sj86.iT&7VYXs%!L2:VH3gckXl/QL-7Tr^nM!cXXpc29df,PO95o]Y\S&)'dU3`-PN:p_:RJ[jn[04IZSa9X<*qDD9#l,=BF\3&6XdNlaA>5XRqc6[Uot*k<ND&VPeGeFO769W>_!K7psl5g:O36oI@cNK,_!K-?g^L/@Mqb"!"L_p#q.5Bqjo#U/L?V+)"C=m;>7(`M/fPNu/D4eX4.0i2:\I'E=`+NVVI5-BZnD#U%h%#-)T0gOZZ6mnn)VEGLpb?qqD3)1Z?Y'rHW%6j5?B7fSRb:ECuX:[n@EY0"9T*N('SX/LDU[i_n@uTT'E(&Q78B'oW0p)gLWS3R(dSsgm+Vq&R\h1T0K35M-N,GJYk%EsZM<FY?)eZPF2!Jm#:5:hX+YR=ue!]>.)DXu;82$OuQC%o#6+e!3%7I`c;4;iFf_S0n.!ZRJIu9D0@s9MHYpo&em.smtZJ8pL&AdERjGhh*<:n>mcg/\a$U)%]&#1f3q5Mt4a@k:OMR5<6VP`KZVWlCa9!rAQ?TjAtM5fmT1kn9aK#iZD]tjl2I9O!fOQ9[f4^t^rT]3@jF@>H'da"-s>(*;!',CIj5<b"Vq*=4[B@tP+ON:p&rHfqbI:ND-LI8)gHBa5<BU2^!9`Bj>[RZ.^TrmcoqM,P)Yk6u$g`p7p%9ea^:G("WMqY]03K8i4_4&M)G8P_qr.)R+c7O'fhW`.h$0ZYq!I[_R]gp(jU@p_Wl2&CUi-+Fu/5;D7S#u:qbcT]O-P!8@"-e-GZJqd`>IX.T8fMq]3km[F)qXrX[g6[VmPBqm/1])t=&3b7FZpF[ErOf2UXQY0g?lR24kL)BnS(@[Vf,9M&8bTXM^t06fH"j_n@V2'SR#B[n7`k6Ur3?eh]eH5q+sJ2B;t-C-GF>dLQM=`[l`?PNZC;TJ*^baH5HhY`2"L)d*>&eNNkmKS8;]AM,JhBG\_\lEec5u]V.bA]$_<9O&2P&g=>=-7)9+f3a6MQrB`</Wg(ckg#.;V6D`@bGkN>H~>endstream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.062745 .203922 .266667 rg
+n 0 738 595 104 re f*
+1 1 1 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 40 809 Tm (AUTOMA\307\303O SETUP   /   ESP32-WROOM-32   /   0.1.0-alpha.6) Tj T* ET
+BT /F2 24 Tf 28.8 TL ET
+BT 1 0 0 1 40 769 Tm (SCART \177 mapa do ESP32) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 705 Tm (Vista do lado dos componentes, antena para cima e USB para baixo. Esquema da DevKit de 30 pinos) Tj T* ET
+BT 1 0 0 1 42 689 Tm (mostrada no projeto. Confirme sempre a serigrafia da sua placa. Pelo lado da solda, a disposi\347\343o) Tj T* ET
+BT 1 0 0 1 42 673 Tm (aparece espelhada.) Tj T* ET
+.094118 .45098 .411765 RG
+n
+156 382 m
+438 382 l
+442.4224 382 446 385.5776 446 390 c
+446 649 l
+446 653.4224 442.4224 657 438 657 c
+156 657 l
+151.5776 657 148 653.4224 148 649 c
+148 390 l
+148 385.5776 151.5776 382 156 382 c
+h
+S
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 278.253 643 Tm (ANTENA) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 627 Tm (EN) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 371.08 627 Tm (23   entrada 9) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 611 Tm (VP / 36) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 423.88 611 Tm (22) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 595 Tm (VN / 39) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 416.66 595 Tm (TX0) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 579 Tm (34) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 415.55 579 Tm (RX0) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 563 Tm (35) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 423.88 563 Tm (21) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 547 Tm (32   entrada 1) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 371.08 547 Tm (19   entrada 8) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 531 Tm (33   entrada 2) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 423.88 531 Tm (18) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 515 Tm (25   entrada 3) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 429.44 515 Tm (5) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 499 Tm (26   entrada 4) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 423.88 499 Tm (17) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 483 Tm (27   entrada 5) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 423.88 483 Tm (16) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 467 Tm (14   entrada 6) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 371.08 467 Tm (4   entrada 10) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 451 Tm (12) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 429.44 451 Tm (2) Tj T* ET
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 158 435 Tm (13   entrada 7) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 423.88 435 Tm (15) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 419 Tm (GND) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 412.78 419 Tm (GND) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 158 403 Tm (VIN) Tj T* ET
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 417.21 403 Tm (3V3) Tj T* ET
+BT 1 0 0 1 286.72 390 Tm (USB) Tj T* ET
+.003922 .427451 .403922 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 354 Tm (4   Selecione o modelo na interface) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 332 Tm (SCART6 usa as entradas 1 a 6 do desenho. SCART8 acrescenta 7 e 8. SCART10 usa as dez. Em) Tj T* ET
+BT 1 0 0 1 42 316 Tm (Dispositivos, edite o m\363dulo que recebeu os fios e escolha o modelo. Marque \223Sinal ativo em n\355vel alto\224) Tj T* ET
+BT 1 0 0 1 42 300 Tm (se a tens\343o sobe ao selecionar. Desmarque se ela cai. A polaridade vale para o m\363dulo inteiro. Salve.) Tj T* ET
+.003922 .427451 .403922 rg
+BT /F2 14 Tf 16.8 TL ET
+BT 1 0 0 1 42 276 Tm (5   Confira a correspond\352ncia) Tj T* ET
+.094118 .203922 .262745 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 42 254 Tm (Ative uma entrada de cada vez e observe o n\372mero na interface. Duas linhas ativas ao mesmo tempo) Tj T* ET
+BT 1 0 0 1 42 238 Tm (produzem sele\347\343o amb\355gua e a leitura digital retorna zero. Se a porta indicada estiver trocada, confira o) Tj T* ET
+BT 1 0 0 1 42 222 Tm (fio do indicador e o GPIO. Nomear a porta n\343o altera a pinagem. Se todas ficarem inativas, verifique) Tj T* ET
+BT 1 0 0 1 42 206 Tm (polaridade, terra e tens\365es na jun\347\343o do divisor.) Tj T* ET
+BT /F1 9 Tf 10.8 TL ET
+.278431 .384314 .45098 rg
+BT 1 0 0 1 42 24 Tm (Guia da edi\347\343o gen\351rica   \177   Valida\347\343o de software por simula\347\343o) Tj T* ET
+BT 1 0 0 1 545.996 24 Tm (2) Tj T* ET
+ 
+
+endstream
 endobj
 xref
 0 13
 0000000000 65535 f 
-0000000061 00000 n 
-0000000112 00000 n 
-0000000219 00000 n 
-0000000331 00000 n 
-0000000441 00000 n 
-0000000654 00000 n 
-0000000867 00000 n 
-0000001062 00000 n 
-0000001131 00000 n 
-0000001399 00000 n 
-0000001465 00000 n 
-0000003619 00000 n 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000120 00000 n 
+0000000169 00000 n 
+0000000376 00000 n 
+0000000628 00000 n 
+0000005130 00000 n 
+0000005182 00000 n 
+0000005289 00000 n 
+0000005401 00000 n 
+0000005512 00000 n 
+0000005703 00000 n 
 trailer
 <<
-/ID 
-[<8fea1fbc471170fdf43f945a90b8855f><8fea1fbc471170fdf43f945a90b8855f>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 9 0 R
-/Root 8 0 R
 /Size 13
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-5443
+10131
 %%EOF

@@ -1,6 +1,6 @@
 # Testes automatizados
 
-No Windows, instale Python 3 e Node.js e abra TESTAR.cmd. Ele verifica a arquitetura de duas firmwares ESP32 com OLED apenas na central, a interface (11 casos) e compara os seis recursos embarcados com os arquivos editáveis. Não precisa de ESP conectado. Também é possível executar:
+No Windows, instale Python 3 e Node.js e abra TESTAR.cmd. Ele verifica a arquitetura de duas firmwares ESP32 com OLED apenas na central, a interface e compara os seis recursos embarcados com os arquivos editáveis. Não precisa de ESP conectado. Também é possível executar:
 
 ```sh
 python tools/test.py --suite web
@@ -31,3 +31,7 @@ A suíte exercita os GPIOs simulados de SCART6, SCART8, SCART10 e HDMI5 em níve
 O projeto lê indicadores de seleção dos switches. AV, S-Video, YPbPr e RGBs são descrições de entrada. O simulador injeta níveis lógicos e amostras de tensão no código leitor. O rádio físico, os níveis reais nos conectores e o carregamento do preset pelo RetroTINK permanecem sem validação de bancada nesta edição.
 
 A central descarta mensagens repetidas antes de atualizar o estado online e confere o perfil atual antes de transmitir um comando SVS enfileirado.
+
+## Regressões da alfa 6
+
+Execute `python tools/test.py --suite all --release` com dist extraído. A suíte verifica o papel 4, recusa imagens incompatíveis, simula login e testa cinco toques completos e dez transições de chave. O teste estrutural verifica a ligação entre o filtro e a rota OTA. Em bancada, valide chave inválida e válida, gravação da rede e reinício, envio de uma OTA a um leitor, dois nomes mDNS e ausência de reset após cinco toques. Confirme a imagem no RetroTINK e meça o sinal VGA antes da montagem.

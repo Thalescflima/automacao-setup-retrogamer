@@ -5,6 +5,7 @@
 namespace RemoteUpdate {
 constexpr uint32_t Magic=0x41524755,TimeoutMs=15000,MaximumImage=0x160000;
 constexpr uint8_t Capability=0xa7;
+constexpr bool acceptsReader(bool ota,uint8_t role){return ota && role==4;}
 constexpr size_t Payload=160;
 enum Kind:uint8_t {Begin=1,Data=2,End=3,Abort=4,Ack=5};
 enum Result:uint32_t {Ok=0,Invalid=1,WrongRole=2,Busy=3,Sequence=4,Size=5,Flash=6,Integrity=7,Expired=8};

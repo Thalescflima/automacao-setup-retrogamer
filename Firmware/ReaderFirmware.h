@@ -8,16 +8,10 @@
 #include "RadioProtocol.h"
 #include "ReaderRemoteUpdate.h"
 using namespace SetupCore;
-constexpr bool CENTRAL=false;
-constexpr char READER_BUILD[]="generic-alpha4-reader";
-// Mesmo circuito validado na central: selecionada HIGH, divisor externo para GND.
-constexpr uint16_t SCART_ACTIVE_HIGH_MASK=0x3ff;
+constexpr char READER_BUILD[]="generic-alpha6-reader";
 #include "HardwareInputs.h"
 Hardware::Inputs hardwareInputs;
 constexpr uint32_t OFFLINE_MS=5000;
-// Limiar do GComp no pino. 1650 mV para linhas de 3,3 V; com divisor 10k/15k em linhas de 5 V,
-// os 2,4 V do sketch do Nano viram ~1440 mV.
-constexpr uint16_t GCOMP_MV=1650;
 struct Inbox {Message message;uint8_t mac[6];};
 struct OtaInbox {RemoteUpdate::Packet packet;uint8_t mac[6];};
 QueueHandle_t rxQueue=nullptr,otaQueue=nullptr;
@@ -34,7 +28,7 @@ Message pending;bool hasPending=false;uint32_t pendingAt=0;
 Debounce inputDebounce;
 String recent[12];uint8_t eventCount=0;
 uint16_t localMask=0;
-const char* modelName(uint8_t n){switch(n){case 0:return "NONE";case 1:return "SCART6";case 2:return "SCART8";case 3:return "NONE";case 4:return "GSCART";case 5:return "GCOMP";case 6:return "HDMI5";}return "NONE";}
+const char* modelName(uint8_t n){switch(n){case 0:return "NONE";case 1:return "SCART6";case 2:return "SCART8";case 3:return "SCART10";case 4:return "GSCART";case 5:return "GCOMP";case 6:return "HDMI5";}return "NONE";}
 uint8_t modelPorts(uint8_t n){return Hardware::ports(n);}
 void record(const String&t){for(int i=11;i>0;i--)recent[i]=recent[i-1];recent[0]=String(millis()/1000)+"s · "+t;if(eventCount<12)eventCount++;Serial.println(t);}
 void receive(const esp_now_recv_info_t* info,const uint8_t*data,int len){

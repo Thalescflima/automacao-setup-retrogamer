@@ -1,4 +1,8 @@
-# Validação da edição genérica 0.1.0-alpha.4
+# Validação da edição genérica 0.1.0-alpha.6
+
+Firmware compilada para ESP32 de 4 MB com Arduino ESP32 3.3.12. Central com 1.144.968 bytes e leitor com 907.740 bytes de aplicação. Veja a [execução de testes do commit](https://github.com/Thalescflima/automacao-setup-retrogamer/actions) e os hashes dos binários em dist/manifest.json no pacote. A suíte cobre a lógica por simulação. A gravação USB, OTA real, rádio, proteção do painel na placa e ligações elétricas aguardam bancada.
+
+## Histórico da alfa 4
 
 - Central ESP32 e leitor ESP32: compilados no ambiente Linux local com as versões documentadas.
 - 29 verificações C++ passaram: leitura de entradas, modelos, polaridade, vínculo, configuração real, seleção e isolamento da edição OTA, retransmissão/cancelamento e integridade de atualização.

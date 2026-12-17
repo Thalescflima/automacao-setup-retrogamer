@@ -1,5 +1,14 @@
 # Alterações — edição genérica
 
+## 0.1.0-alpha.6 — 17/12/2026
+
+- Central e leitor ESP32 genéricos. Correção da verificação do papel 4 na OTA e do nome SCART10 no log.
+- Botão de pulso ou chave com trava. Restauração de fábrica exclusivamente pela interface autenticada.
+- Chave individual pela serial USB a 115200 baud. Rede de recuperação e nome mDNS configuráveis. Leitura pública local preservada para o monitor.
+- Guias para VGA, HD-15 e perfis SVS. Nome padrão Thales Câmara mantido e editável.
+- Agradecemos a [@lucaslealdev](https://github.com/lucaslealdev) pela revisão na [issue 1](https://github.com/Thalescflima/automacao-setup-retrogamer/issues/1). Validação física pendente.
+
+
 ## 2026-12-10 — recibo de transmissão
 
 A central publica o recibo de transmissão serial em `GET /api/status`, no campo `profileTx`. O indicador `sent` vincula módulo, porta, modo e número de preset à transmissão concluída pela UART. O protocolo do leitor permanece compatível com a alfa 4. A confirmação de carregamento do preset dentro do RetroTINK requer retorno do equipamento.

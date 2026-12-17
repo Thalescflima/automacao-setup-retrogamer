@@ -38,6 +38,12 @@ def architecture():
     assert 'SSD1306' not in reader and 'Wire.begin' not in reader and 'screen.' not in reader
     assert "'hdmi8266'" not in build and "'esp8266'" not in build
     assert "'reader':4" in build and "'central':0" in build
+    remote=(ROOT/'Firmware/CentralRemoteUpdate.h').read_text(encoding='utf-8')
+    access=(ROOT/'Firmware/Access.h').read_text(encoding='utf-8')
+    assert 'RemoteUpdate::acceptsReader(readerOtaCapable[id-1],readerFirmwareRole[id-1])' in remote
+    assert 'd["token"]' not in central and 'd["token"]=adminToken' in access
+    assert 'resetGesture' not in central and 'clearFactory' not in central.split('void serviceButton(){')[1].split('void serviceSelection')[0]
+    assert 'readerSend(' not in central and 'case 3:return "SCART10"' in reader
     return 'Somente duas firmwares ESP32; OLED exclusivo da central'
 def main():
     ap=argparse.ArgumentParser(description=__doc__)

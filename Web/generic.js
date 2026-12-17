@@ -48,7 +48,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.action==='vgaSettings'){
   openEditor('Entrada VGA independente',check('Ativar entrada VGA','vgaEnabled',state.vgaEnabled),f=>setVgaEnabled(f.has('vgaEnabled')));
  }
- if(b.dataset.action==='automationName'){openEditor('Nome da automação',input('Nome exibido','automationName',state.automationName,'text','required maxlength="60"')+'<p>Nome padrão: Thales Câmara. O endereço de rede continua automacao-setup.local.</p>',f=>{let name=f.get('automationName').trim();if(!name)throw Error('Informe um nome.');state.automationName=name;});}
+ if(b.dataset.action==='automationName'){openEditor('Nome da automação',input('Nome exibido','automationName',state.automationName,'text','required maxlength="60"')+'<p>Nome padrão: Thales Câmara. O nome exibido é independente do endereço de rede.</p>',f=>{let name=f.get('automationName').trim();if(!name)throw Error('Informe um nome.');state.automationName=name;});}
  if(b.dataset.action==='pairDiscovered'){
   const mac=b.dataset.mac,role=Number(b.dataset.role),unpaired=state.modules.filter(m=>m.id>1&&!deviceRuntime?.modules.find(x=>x.id===m.id)?.paired);
   let next=2;while(state.modules.some(m=>m.id===next))next++;

@@ -6,7 +6,7 @@ Por exemplo, você pode cadastrar um **Super Nintendo** na entrada 2 do SCART e 
 
 Você configura o setup pela **interface web da central**, no navegador do celular ou do computador. Nela, você escolhe o modelo de cada switch, dá nome e descrição às entradas, associa cada console ao número do preset e acompanha qual porta está ativa. Um switch pode ser lido diretamente pela central. Para acrescentar outro em um ponto diferente do setup, instale nele um ESP32 com a firmware de leitor e vincule-o pela interface. O leitor comunica as mudanças de entrada à central por **ESP-NOW**.
 
-A **0.1.0-alpha.5** acrescenta o recibo de transmissão do preset pela UART no campo `profileTx` da API de estado. Ele informa o módulo, a porta, o modo e o número SVS para o monitor de tela. Desde a alfa 4, o painel mostra as entradas do switch instalado. Quem usa VGA pode ativá-lo em Configurações e associar um preset a essa entrada independente. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.5)
+A **0.1.0-alpha.6** corrige a atualização dos leitores, separa a restauração de fábrica do botão e permite personalizar o acesso local. Mantém o recibo de transmissão do preset pela UART no campo `profileTx` da API de estado. Ele informa o módulo, a porta, o modo e o número SVS para o monitor de tela. Desde a alfa 4, o painel mostra as entradas do switch instalado. Quem usa VGA pode ativá-lo em Configurações e associar um preset a essa entrada independente. [Firmwares e guia de instalação](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.6)
 
 ## Como a automação identifica o console
 
@@ -45,11 +45,22 @@ Ao distribuir cópias ou partes substanciais do código ou da documentação ori
 
 ## Monte a sua automação
 
-1. Baixe o [pacote de firmwares da alfa 5](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.5/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.5.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.5).
-2. Siga o [tutorial da central e do leitor](docs/guias/01_Central_e_leitor.pdf).
+1. Baixe o [pacote de firmwares da alfa 6](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/download/v0.1.0-alpha.6/Automacao_Setup_Generica_Firmwares_0.1.0-alpha.6.zip) na [página da versão](https://github.com/Thalescflima/automacao-setup-retrogamer/releases/tag/v0.1.0-alpha.6).
+2. **Antes de tirar a central do USB**, abra o monitor serial a 115200 baud e pressione EN. Guarde a chave de 32 caracteres para acessar o painel. Siga o [tutorial da central e do leitor](docs/guias/01_Central_e_leitor.pdf).
 3. Consulte o tutorial de ligação do seu switch: [SCART](docs/guias/02_Soldar_SCART.pdf) ou [GComp](docs/guias/03_GComp_ligacao_e_ajuste.pdf).
 
 Esta alfa foi compilada para duas placas ESP32 e validada por simulação. A edição genérica ainda não foi ensaiada em bancada. Consulte o [relatório dos testes](docs/VALIDACAO.md) e os [créditos do projeto](CREDITOS.md).
+
+## Atualização e acesso na alfa 6
+
+Exporte o backup. Atualize primeiro a central pelo painel antigo com `Central_Generica.app.bin`. Recarregue a página e entre com a chave obtida por USB. Só depois envie `Leitor_Generico.ota.bin` para cada leitor genérico vinculado e online. Um leitor com suporte remoto já instalado dispensa nova gravação USB. Reserve os arquivos `.usb.bin` para instalação completa, pois substituem os dados da placa.
+
+- A chave da central permanece entre reinícios. Para recuperá-la, abra a serial e pressione EN novamente. A restauração de fábrica gera outra chave. Guarde-a fora de fotos, logs compartilhados e issues.
+- Em **Rede e acesso > Acesso local e tipo de botão**, defina o nome e a senha do Wi-Fi de recuperação e o nome antes de `.local`. Use nomes diferentes para duas centrais. Salvar reinicia a placa. Alterar o endereço pode exigir ajustar integrações que buscam o nome original. Esses dados ficam na placa e fora do backup de perfis.
+- O GPIO18 continua opcional. Ao migrar com chave de trava, selecione **Chave com trava** antes de usá-la. O padrão é **Pulso**. A restauração exige a confirmação `RESTAURAR` pelo painel.
+- Use rede privada confiável. Troque a senha de recuperação padrão. A página usa HTTP local, sem criptografia de transporte. A leitura de configuração e estado continua disponível para o monitor na LAN. A chave libera escritas, busca de redes e atualizações. Evite expor a central à internet.
+
+Consulte a [ligação HD-15, os arquivos SVS e o circuito VGA](docs/PINAGEM.md).
 
 ## O que está incluído
 
@@ -69,7 +80,7 @@ Com o código do repositório e o Node.js instalado, execute `node Web/preview.c
 
 1. Leia [o mapa de ligação](docs/PINAGEM.md) e escolha o hardware compatível.
 2. Instale a imagem **Central_Generica** em um ESP32-WROOM-32 com Flash de 4 MB.
-3. Conecte ao Wi-Fi `Automacao-Setup`, senha `Setup1234`, e abra `http://192.168.4.1`.
+3. Anote a chave impressa pela central na serial USB (115200 baud, pressione EN). Conecte ao Wi-Fi `Automacao-Setup`, senha `Setup1234`, e abra `http://192.168.4.1`. Entre com a chave.
 4. Em Dispositivos, configure a central: somente coordenadora, SCART6/8/10, GComp ou GSCART. O VGA da central fica desligado por padrão. Para usar o GPIO16, abra **Configurações → Entrada VGA independente → Configurar VGA**, marque **Ativar entrada VGA** e salve. A entrada aparece separadamente no painel e no menu. Desativá-la guarda o perfil VGA para a próxima ativação.
 5. Em Configurações, busque e selecione sua rede doméstica. O acesso passa a ser `http://automacao-setup.local`; o ponto de acesso próprio desliga ao conectar e retorna se a rede ficar indisponível.
 6. Instale **Leitor_Generico** em outro ESP32. Em Dispositivos → Leitores encontrados, clique em Vincular e selecione o tipo de switch. É possível usar um dispositivo previamente cadastrado ou criar um novo. O identificador aparece para distinguir placas, mas não precisa ser digitado.
